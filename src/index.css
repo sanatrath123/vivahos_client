@@ -1,0 +1,7 @@
+@import "tailwindcss" source(none);
+@source "./";
+
+@theme {
+  --color-canvas-sand: #ebe0d6;
+  --color-ink-primary: #141414;
+}
