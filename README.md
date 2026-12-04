@@ -10,9 +10,11 @@ npm ci
 npm run dev
 ```
 
-Open the local URL Vite prints. The root page displays a VivahOS heading and exercises the React and Tailwind setup. The scaffold starts without a server or environment variables.
+Open `http://localhost:5173` for local HTTP sign-in with the API at `http://localhost:3000`. Use the backend's localhost development mode. Outside local development, serve the client and API over trusted HTTPS behind the approved same-site proxy.
 
-`.env.example` contains public placeholders for upcoming API and Google sign-in work. Vite exposes `VITE_` variables to the browser, so keep secrets out of them.
+For a new checkout, copy `.env.example` to `.env` and set `VITE_API_ORIGIN` to the exact API origin without a trailing slash. Set `VITE_GOOGLE_CLIENT_ID` to the Google web client ID configured as `GOOGLE_CLIENT_ID` on the server. Register the exact frontend origin under the client's **Authorized JavaScript origins**, and set that same origin as the server's `FRONTEND_ORIGIN`. Use a Google account authorized for the OAuth app. Vite exposes `VITE_` variables to the browser, so keep secrets out of them.
+
+Select **Continue with Google**, confirm that the workspace or setup entry appears, refresh, and then choose **Sign out**. Refresh again to confirm that the protected view returns to sign-in. If the Google button is missing, check the configuration message on the sign-in page. See the server README for proxy and cookie configuration.
 
 ## Verification
 

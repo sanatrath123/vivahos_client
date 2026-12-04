@@ -1,7 +1,43 @@
 @import "tailwindcss" source(none);
 @source "./";
 
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  font-weight: 500 800;
+  font-display: swap;
+}
+
 @theme {
   --color-canvas-sand: #ebe0d6;
+  --color-surface-ivory: #f5efea;
+  --color-surface-subtle: #efe7de;
+  --color-sidebar-black: #0e0e0e;
+  --color-hairline: #e4d9ce;
   --color-ink-primary: #141414;
+  --color-ink-secondary: #6b6560;
+  --color-ink-inverse-muted: #a3a3a3;
+  --color-brand-coral: #e85d2f;
+  --color-kpi-lavender: #b88ce2;
+  --color-kpi-marigold: #e8b759;
+  --color-danger-text: #a52b2b;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas-sand font-sans text-ink-primary antialiased;
+  }
+}
+
+@utility auth-button {
+  @apply flex min-h-10 items-center justify-center rounded-full border border-hairline bg-white px-3 py-1.5 text-center text-sm text-ink-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink-primary disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-secondary;
 }
