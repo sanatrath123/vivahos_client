@@ -41,3 +41,15 @@
 @utility auth-button {
   @apply flex min-h-10 items-center justify-center rounded-full border border-hairline bg-white px-3 py-1.5 text-center text-sm text-ink-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink-primary disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-secondary;
 }
+
+@utility onboarding-label {
+  @apply mb-1.5 block text-xs font-medium tracking-wide text-ink-primary uppercase;
+}
+
+@utility onboarding-input {
+  @apply block min-h-11 w-full min-w-0 max-w-full rounded-lg border border-hairline bg-white px-3.5 py-2 text-sm text-ink-primary focus-visible:border-brand-coral focus-visible:outline-2 focus-visible:outline-brand-coral aria-invalid:border-danger-text;
+}
+
+@utility onboarding-submit {
+  @apply flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#ac3617] px-4 py-2 text-sm font-semibold text-white hover:bg-[#962e13] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink-primary disabled:cursor-not-allowed disabled:opacity-60;
+}

@@ -51,15 +51,6 @@ export const sessionResponseSchema = z.object({
 
 export const logoutResponseSchema = z.object({ ...success, data: z.null() })
 
-export const authErrorSchema = z.object({
-  success: z.literal(false),
-  error: z.object({
-    code: z.string(),
-    message: z.string(),
-    details: z.array(z.object({ field: z.string(), message: z.string() })).optional(),
-  }),
-})
-
 export type GoogleSignInRequest = { idToken: string }
 export type GoogleSignInResponse = z.infer<typeof googleSignInResponseSchema>
 export type SessionResponse = z.infer<typeof sessionResponseSchema>

@@ -4,6 +4,7 @@ import { getSignedInPath, getWorkspaceMembership, needsOnboarding } from './feat
 import { LoginPage } from './features/auth/LoginPage'
 import { SignedInView } from './features/auth/SignedInView'
 import { useSession } from './features/auth/useSession'
+import { OnboardingPage } from './features/onboarding/OnboardingPage'
 
 type SessionViewProps = Pick<ComponentProps<typeof SignedInView>, 'session' | 'revalidating' | 'onSignOut'>
 
@@ -25,7 +26,7 @@ function WeddingSession(props: SessionViewProps) {
 }
 
 export default function App() {
-  const { session, revalidating, hydrate, signIn, signOut } = useSession()
+  const { session, revalidating, hydrate, signIn, signOut, refreshAfterOnboarding } = useSession()
 
   if (session.status !== 'authenticated') {
     const loginProps = { session, onSignIn: signIn, onRetry: () => { void hydrate() } }
@@ -54,9 +55,7 @@ export default function App() {
         </SignedInView>
       } />
       <Route path="/onboarding" element={needsOnboarding(session.user) ? (
-        <SignedInView {...view} title="Set up your wedding workspace">
-          <p className="text-sm text-ink-secondary">Wedding setup will be available here.</p>
-        </SignedInView>
+        <OnboardingPage {...view} onRefreshSession={refreshAfterOnboarding} />
       ) : <Navigate to={landing} replace />} />
       <Route path="/workspace/:weddingId" element={<WeddingSession {...view} />} />
       <Route path="/workspace" element={

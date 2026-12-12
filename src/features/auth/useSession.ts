@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import type { RootState } from '../../store/store'
-import { AuthApiError, getSession, logout, signInWithGoogle } from './authApi'
+import { ApiError } from '../../api/request'
+import { getSession, logout, signInWithGoogle } from './authApi'
 import { sessionChanged } from './sessionSlice'
 
 const expiredMessage = 'Your session ended. Sign in again to continue.'
 const rateLimitMessage = 'Too many requests. Wait a few minutes and try again.'
 
 function statusIs(error: unknown, status: number) {
-  return error instanceof AuthApiError && error.status === status
+  return error instanceof ApiError && error.status === status
 }
 
 export function useSession() {
@@ -110,5 +111,27 @@ export function useSession() {
     }
   }
 
-  return { session, revalidating, hydrate, signIn, signOut }
+  async function refreshAfterOnboarding(createWorkspace?: () => Promise<void>) {
+    if (activeRequest.current || session.status !== 'authenticated') return false
+    activeRequest.current = true
+    try {
+      await createWorkspace?.()
+      const { data: { user } } = await getSession()
+      const hasAdminMembership = user.memberships.some(({ weddingId, role }) => (
+        weddingId === user.ownedWeddingId && role === 'ADMIN'
+      ))
+      if (!user.isAdminOnboarded || !hasAdminMembership) return false
+      dispatch(sessionChanged({ status: 'authenticated', user, pendingLogout: false }))
+      return true
+    } catch (error) {
+      if (statusIs(error, 401)) {
+        dispatch(sessionChanged({ status: 'anonymous', message: expiredMessage }))
+      }
+      throw error
+    } finally {
+      activeRequest.current = false
+    }
+  }
+
+  return { session, revalidating, hydrate, signIn, signOut, refreshAfterOnboarding }
 }
