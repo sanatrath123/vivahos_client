@@ -1,0 +1,576 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Managers — VivahOS Admin Workspace</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-fixed-dim": "#c9c6c5",
+            "primary-container": "#cc491c",
+            "outline": "#8d7169",
+            "on-background": "#1f1b17",
+            "inverse-primary": "#ffb59e",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#1f1b17",
+            "on-primary-fixed-variant": "#852400",
+            "tertiary": "#006a35",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#1c1b1b",
+            "surface": "#fff8f4",
+            "surface-dim": "#e1d8d2",
+            "outline-variant": "#e1bfb6",
+            "inverse-surface": "#34302b",
+            "on-tertiary-fixed-variant": "#005228",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#27854b",
+            "background": "#fff8f4",
+            "secondary-container": "#e5e2e1",
+            "surface-container-highest": "#eae1da",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#fbf2eb",
+            "on-primary-container": "#fffbff",
+            "on-secondary-container": "#656464",
+            "primary-fixed": "#ffdbd0",
+            "secondary": "#5f5e5e",
+            "on-secondary-fixed-variant": "#474646",
+            "on-surface-variant": "#59413a",
+            "on-tertiary-container": "#f6fff4",
+            "primary-fixed-dim": "#ffb59e",
+            "on-primary": "#ffffff",
+            "surface-bright": "#fff8f4",
+            "surface-tint": "#ad3303",
+            "primary": "#a93101",
+            "error": "#ba1a1a",
+            "surface-variant": "#eae1da",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#e5e2e1",
+            "surface-container-high": "#f0e6e0",
+            "on-primary-fixed": "#3a0b00",
+            "tertiary-fixed-dim": "#7fda97",
+            "inverse-on-surface": "#f8efe8",
+            "surface-container": "#f5ece6",
+            "tertiary-fixed": "#9af7b1",
+            "on-tertiary-fixed": "#00210c"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-lg": "1.5rem",
+            "margin-mobile": "1rem",
+            "gutter": "1.25rem",
+            "gutter-mobile": "0.75rem",
+            "space-sm": "0.5rem",
+            "margin": "1.75rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          fontFamily: {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-kpi-mobile": ["Plus Jakarta Sans"],
+            "headline-kpi": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "badge-label": ["Inter"],
+            "amount-lg": ["Inter"],
+            "title-md": ["Plus Jakarta Sans"],
+            "table-data": ["Inter"],
+            "amount-md": ["Inter"]
+          },
+          fontSize: {
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-kpi-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-kpi": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "badge-label": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "amount-lg": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "table-data": ["12px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "amount-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1 !important;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-highest text-on-surface font-body-md text-body-md antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Left Navigation Sidebar (236px fixed, matching F003 Wedding Settings) -->
+  <aside class="docked fixed left-0 top-0 min-h-[1024px] w-[236px] bg-inverse-surface border-r border-outline-variant hidden md:block z-30" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col justify-between min-h-[1024px] px-space-md py-space-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Top Brand + CTA + Nav -->
+      <div class="flex flex-col gap-space-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-space-sm px-space-sm">
+          <div aria-label="VivahOS Logo" class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-on-primary-container" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9.5" cy="12" r="5.5"></circle>
+              <circle cx="14.5" cy="12" r="5.5"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline-sm text-headline-sm text-inverse-on-surface leading-none" data-design-text-token="headline-sm">VivahOS</span>
+            <span class="font-table-data text-table-data text-secondary-fixed-dim mt-0.5" data-design-text-token="table-data">Admin Workspace</span>
+          </div>
+        </div>
+
+        <!-- Primary Sidebar CTA -->
+        <button class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full py-2 px-space-md font-badge-label text-badge-label flex items-center justify-center gap-1.5 hover:bg-surface-container transition-colors duration-200 cursor-pointer" type="button">
+          <span class="material-symbols-outlined text-body-md">add</span>
+          <span data-design-text-token="badge-label">Add Ceremony</span>
+        </button>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#overview">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span data-design-text-token="body-md">Overview</span>
+          </a>
+          <a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#ceremonies">
+            <span class="material-symbols-outlined">celebration</span>
+            <span data-design-text-token="body-md">Ceremonies</span>
+          </a>
+          <a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#guests">
+            <span class="material-symbols-outlined">group</span>
+            <span data-design-text-token="body-md">Guests</span>
+          </a>
+          <a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#vendors">
+            <span class="material-symbols-outlined">storefront</span>
+            <span data-design-text-token="body-md">Vendors</span>
+          </a>
+          <a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#budget">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span data-design-text-token="body-md">Budget</span>
+          </a>
+          <a aria-current="page" class="flex items-center gap-3 px-space-sm py-2.5 rounded-full bg-surface-container-lowest/10 text-inverse-on-surface font-semibold transition-colors duration-200 font-body-md text-body-md" href="#managers">
+            <span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: &#39;FILL&#39; 1;">manage_accounts</span>
+            <span>Managers</span>
+          </a>
+          <a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#settings">
+            <span class="material-symbols-outlined">settings</span>
+            <span data-design-text-token="body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Workspace Footer -->
+      <div class="px-space-sm pt-space-md border-t border-outline/30">
+        <p class="font-table-data text-table-data text-secondary-fixed-dim" data-design-text-token="table-data">Workspace v2.4 · IST</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace Area -->
+  <div class="md:pl-[236px] min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Top Header Bar (matching F003 Wedding Settings) -->
+    <header class="docked full-width top-0 bg-surface border-b border-outline-variant sticky z-20">
+      <div class="flex justify-between items-center w-full px-margin py-space-md">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline-sm text-headline-sm text-on-surface" data-design-text-token="headline-sm">Managers</h1>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-badge-label text-badge-label">
+            <span class="material-symbols-outlined text-body-md">lock</span>
+            <span data-design-text-token="badge-label">Private · Host Only</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant">
+            <div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center font-badge-label text-badge-label" data-design-text-token="badge-label">
+              AS
+            </div>
+            <span class="font-body-md text-body-md text-on-surface font-medium">Aarav Sharma · Host Admin</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Command Canvas -->
+    <main class="flex-1 px-margin-mobile md:px-margin py-space-xl">
+      <div class="max-w-[820px] mx-auto flex flex-col gap-space-lg">
+
+        <!-- Status Banner / Feedback Area -->
+        <div aria-live="polite" class="hidden rounded-xl px-4 py-3 border flex items-center justify-between transition-colors duration-200" id="status-banner" role="status">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-body-md" id="status-icon"></span>
+            <span class="font-body-md text-body-md font-medium" id="status-text"></span>
+          </div>
+          <button class="text-on-surface-variant hover:text-on-surface font-badge-label text-badge-label cursor-pointer" id="dismiss-banner" type="button">Dismiss</button>
+        </div>
+
+        <!-- Card 1: Shared Manager Invite Link -->
+        <section class="bg-surface-container-low rounded-2xl p-space-lg border border-outline-variant flex flex-col gap-space-md">
+          <div class="flex flex-wrap items-start justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+            <div>
+              <h2 class="font-title-md text-title-lg text-on-surface" data-design-text-token="title-md">Shared Manager Invite Link</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">
+                Share this link with trusted coordinators to grant scoped Ceremony Manager access.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-badge-label text-badge-label text-on-surface-variant">
+              <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+              <span data-design-text-token="badge-label">Active Link</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
+            <div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-on-surface-variant shrink-0">link</span>
+              <input id="invite-link-input" readonly type="text" aria-label="Shared Manager invite link" class="w-full bg-transparent border-0 p-0 font-body-md text-body-md text-on-surface focus:ring-0 truncate" value="https://vivahos.app/invite/mgr-8k4p-aarav-meera">
+            </div>
+            <div class="flex items-center gap-space-sm shrink-0">
+              <button id="copy-link-btn" type="button" class="bg-primary-container text-on-primary-container rounded-full px-5 py-2.5 font-body-md text-body-md font-medium hover:opacity-90 transition-opacity duration-200 inline-flex items-center gap-1.5 cursor-pointer">
+                <span class="material-symbols-outlined text-body-md">content_copy</span>
+                <span id="copy-link-label">Copy Link</span>
+              </button>
+              <button id="reset-link-btn" type="button" class="bg-surface-container-lowest border border-outline-variant text-on-surface rounded-full px-4 py-2.5 font-body-md text-body-md font-medium hover:bg-surface-container transition-colors duration-200 inline-flex items-center gap-1.5 cursor-pointer">
+                <span class="material-symbols-outlined text-body-md">refresh</span>
+                <span>Reset Link</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="font-table-data text-table-data text-on-surface-variant flex items-center gap-1.5" data-design-text-token="table-data">
+            <span class="material-symbols-outlined text-body-md">info</span>
+            <span>Resetting generates a new invite URL and immediately invalidates the old link for anyone who hasn&#39;t joined yet.</span>
+          </p>
+        </section>
+
+        <!-- Card 2: Ceremony Managers List -->
+        <section class="bg-surface-container-low rounded-2xl p-space-lg border border-outline-variant flex flex-col gap-space-md">
+          <div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h2 class="font-title-md text-title-lg text-on-surface" data-design-text-token="title-md">Ceremony Managers</h2>
+                <span id="manager-count-badge" class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-badge-label text-badge-label text-on-surface-variant tabular-nums" data-design-text-token="badge-label">
+                  3 Active
+                </span>
+              </div>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">
+                Ceremony assignments are read-only here. Update assignments from each ceremony&#39;s detail page.
+              </p>
+            </div>
+            <button id="toggle-empty-preview" type="button" class="font-table-data text-table-data text-on-surface-variant hover:text-on-surface underline underline-offset-2 cursor-pointer">
+              Preview empty state
+            </button>
+          </div>
+
+          <!-- Managers Rows -->
+          <div id="managers-list" class="flex flex-col gap-space-sm">
+
+            <!-- Manager Row 1 -->
+            <div class="manager-row bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-space-md" data-manager-id="mgr-1" data-manager-name="Rohan Kapoor">
+              <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed-variant border border-outline-variant flex items-center justify-center font-title-md text-title-lg shrink-0">
+                  RK
+                </div>
+                <div class="min-w-0 flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span class="font-body-md text-body-md font-semibold text-on-surface">Rohan Kapoor</span>
+                    <span class="font-table-data text-table-data text-on-surface-variant" data-design-text-token="table-data">rohan.kapoor@gmail.com</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-badge-label text-badge-label text-on-surface-variant mr-0.5" data-design-text-token="badge-label">Assigned:</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-badge-label text-badge-label text-on-surface" data-design-text-token="badge-label">Haldi</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-badge-label text-badge-label text-on-surface" data-design-text-token="badge-label">Sangeet</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-end shrink-0">
+                <button type="button" class="remove-manager-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-error hover:bg-error-container/40 transition-colors font-badge-label text-badge-label inline-flex items-center gap-1 cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md">person_remove</span>
+                  <span>Remove</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Manager Row 2 -->
+            <div class="manager-row bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-space-md" data-manager-id="mgr-2" data-manager-name="Ananya Verma">
+              <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant border border-outline-variant flex items-center justify-center font-title-md text-title-lg shrink-0">
+                  AV
+                </div>
+                <div class="min-w-0 flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span class="font-body-md text-body-md font-semibold text-on-surface">Ananya Verma</span>
+                    <span class="font-table-data text-table-data text-on-surface-variant" data-design-text-token="table-data">ananya.verma@gmail.com</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-badge-label text-badge-label text-on-surface-variant mr-0.5" data-design-text-token="badge-label">Assigned:</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-badge-label text-badge-label text-on-surface" data-design-text-token="badge-label">Mehendi</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-badge-label text-badge-label text-on-surface" data-design-text-token="badge-label">Baraat &amp; Pheras</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-end shrink-0">
+                <button type="button" class="remove-manager-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-error hover:bg-error-container/40 transition-colors font-badge-label text-badge-label inline-flex items-center gap-1 cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md">person_remove</span>
+                  <span>Remove</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Manager Row 3 -->
+            <div class="manager-row bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-space-md" data-manager-id="mgr-3" data-manager-name="Vikram Joshi">
+              <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant border border-outline-variant flex items-center justify-center font-title-md text-title-lg shrink-0">
+                  VJ
+                </div>
+                <div class="min-w-0 flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span class="font-body-md text-body-md font-semibold text-on-surface">Vikram Joshi</span>
+                    <span class="font-table-data text-table-data text-on-surface-variant" data-design-text-token="table-data">vikram.joshi@gmail.com</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-badge-label text-badge-label text-on-surface-variant mr-0.5" data-design-text-token="badge-label">Assigned:</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant font-badge-label text-badge-label text-on-surface" data-design-text-token="badge-label">Reception</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-end shrink-0">
+                <button type="button" class="remove-manager-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-error hover:bg-error-container/40 transition-colors font-badge-label text-badge-label inline-flex items-center gap-1 cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md">person_remove</span>
+                  <span>Remove</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Empty State (shown when 0 managers or when previewing empty state) -->
+          <div id="managers-empty-state" hidden class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-xl flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center mb-3">
+              <span class="material-symbols-outlined text-on-surface-variant">group_add</span>
+            </div>
+            <h3 class="font-title-md text-title-lg text-on-surface mb-1" data-design-text-token="title-md">No Managers added yet</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-4 text-pretty" data-design-text-token="body-md">
+              Copy the shared Manager invite link above and send it to family coordinators or planners helping run your ceremonies.
+            </p>
+            <button id="empty-copy-btn" type="button" class="bg-primary-container text-on-primary-container rounded-full px-5 py-2 font-body-md text-body-md font-medium hover:opacity-90 transition-opacity duration-200 inline-flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-body-md">content_copy</span>
+              <span>Copy Invite Link</span>
+            </button>
+          </div>
+
+          <!-- Removal Access Note -->
+          <p class="font-table-data text-table-data text-on-surface-variant flex items-center gap-1.5" data-design-text-token="table-data">
+            <span class="material-symbols-outlined text-body-md">shield</span>
+            <span>Removing a Manager immediately revokes their access to all ceremonies and the shared photo vault.</span>
+          </p>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation Dialog 1: Reset Invite Link -->
+  <div id="reset-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg flex flex-col gap-space-md">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">refresh</span>
+        </div>
+        <div>
+          <h3 id="reset-modal-title" class="font-title-md text-title-lg text-on-surface" data-design-text-token="title-md">Reset Manager invite link?</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">
+            Resetting immediately invalidates the old invite link. Existing Managers keep their access, but anyone who hasn&#39;t joined yet will need the new link.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-space-sm pt-space-xs">
+        <button id="cancel-reset-btn" type="button" class="bg-surface-container-lowest border border-outline-variant text-on-surface rounded-full px-4 py-2 font-body-md text-body-md font-medium hover:bg-surface-container transition-colors cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirm-reset-btn" type="button" class="bg-primary-container text-on-primary-container rounded-full px-5 py-2 font-body-md text-body-md font-medium hover:opacity-90 transition-opacity cursor-pointer">
+          Reset Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog 2: Remove Manager -->
+  <div id="remove-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60" role="dialog" aria-modal="true" aria-labelledby="remove-modal-title">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-2xl p-space-lg flex flex-col gap-space-md">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">person_remove</span>
+        </div>
+        <div>
+          <h3 id="remove-modal-title" class="font-title-md text-title-lg text-on-surface">Remove Manager?</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">
+            Removing <strong id="remove-target-name" class="text-on-surface font-semibold">this Manager</strong> immediately revokes their access to assigned ceremonies and the shared photo vault.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-space-sm pt-space-xs">
+        <button id="cancel-remove-btn" type="button" class="bg-surface-container-lowest border border-outline-variant text-on-surface rounded-full px-4 py-2 font-body-md text-body-md font-medium hover:bg-surface-container transition-colors cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirm-remove-btn" type="button" class="bg-error text-on-error rounded-full px-5 py-2 font-body-md text-body-md font-medium hover:opacity-90 transition-opacity cursor-pointer">
+          Remove Manager
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const statusBanner = document.getElementById('status-banner');
+      const statusIcon = document.getElementById('status-icon');
+      const statusText = document.getElementById('status-text');
+      const dismissBanner = document.getElementById('dismiss-banner');
+      const inviteInput = document.getElementById('invite-link-input');
+      const copyLinkBtn = document.getElementById('copy-link-btn');
+      const copyLinkLabel = document.getElementById('copy-link-label');
+      const emptyCopyBtn = document.getElementById('empty-copy-btn');
+      const resetLinkBtn = document.getElementById('reset-link-btn');
+      const resetModal = document.getElementById('reset-modal');
+      const cancelResetBtn = document.getElementById('cancel-reset-btn');
+      const confirmResetBtn = document.getElementById('confirm-reset-btn');
+
+      const managersList = document.getElementById('managers-list');
+      const emptyState = document.getElementById('managers-empty-state');
+      const countBadge = document.getElementById('manager-count-badge');
+      const toggleEmptyPreview = document.getElementById('toggle-empty-preview');
+
+      const removeModal = document.getElementById('remove-modal');
+      const removeTargetName = document.getElementById('remove-target-name');
+      const removeModalTitle = document.getElementById('remove-modal-title');
+      const cancelRemoveBtn = document.getElementById('cancel-remove-btn');
+      const confirmRemoveBtn = document.getElementById('confirm-remove-btn');
+
+      let pendingRemoveRow = null;
+      let forceEmptyPreview = false;
+
+      function showBanner(type, message) {
+        statusBanner.classList.remove(
+          'hidden',
+          'bg-tertiary-fixed', 'border-tertiary', 'text-on-tertiary-fixed-variant',
+          'bg-error-container', 'border-error', 'text-on-error-container',
+          'bg-surface-container-lowest', 'border-outline-variant', 'text-on-surface'
+        );
+        if (type === 'success') {
+          statusBanner.classList.add('bg-tertiary-fixed', 'border-tertiary', 'text-on-tertiary-fixed-variant');
+          statusIcon.textContent = 'check_circle';
+        } else {
+          statusBanner.classList.add('bg-surface-container-lowest', 'border-outline-variant', 'text-on-surface');
+          statusIcon.textContent = 'info';
+        }
+        statusText.textContent = message;
+      }
+
+      dismissBanner.addEventListener('click', () => {
+        statusBanner.classList.add('hidden');
+      });
+
+      function copyInviteLink() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(inviteInput.value).catch(() => {});
+        }
+        copyLinkLabel.textContent = 'Copied';
+        showBanner('success', 'Manager invite link copied to clipboard.');
+        setTimeout(() => {
+          copyLinkLabel.textContent = 'Copy Link';
+        }, 1600);
+      }
+
+      copyLinkBtn.addEventListener('click', copyInviteLink);
+      emptyCopyBtn.addEventListener('click', copyInviteLink);
+
+      resetLinkBtn.addEventListener('click', () => {
+        resetModal.hidden = false;
+      });
+      cancelResetBtn.addEventListener('click', () => {
+        resetModal.hidden = true;
+      });
+      confirmResetBtn.addEventListener('click', () => {
+        const token = Math.random().toString(36).substring(2, 6);
+        inviteInput.value = 'https://vivahos.app/invite/mgr-' + token + '-aarav-meera';
+        resetModal.hidden = true;
+        showBanner('success', 'Invite link reset. The previous link is now invalid.');
+      });
+
+      function updateListState() {
+        const rows = managersList.querySelectorAll('.manager-row');
+        const count = rows.length;
+        countBadge.textContent = count + ' Active';
+        if (forceEmptyPreview || count === 0) {
+          managersList.hidden = true;
+          emptyState.hidden = false;
+          toggleEmptyPreview.textContent = count > 0 ? 'Show active managers' : 'Empty state';
+        } else {
+          managersList.hidden = false;
+          emptyState.hidden = true;
+          toggleEmptyPreview.textContent = 'Preview empty state';
+        }
+      }
+
+      toggleEmptyPreview.addEventListener('click', () => {
+        forceEmptyPreview = !forceEmptyPreview;
+        updateListState();
+      });
+
+      document.querySelectorAll('.remove-manager-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pendingRemoveRow = btn.closest('.manager-row');
+          const name = pendingRemoveRow.getAttribute('data-manager-name');
+          removeModalTitle.textContent = 'Remove ' + name + '?';
+          removeTargetName.textContent = name;
+          removeModal.hidden = false;
+        });
+      });
+
+      cancelRemoveBtn.addEventListener('click', () => {
+        pendingRemoveRow = null;
+        removeModal.hidden = true;
+      });
+
+      confirmRemoveBtn.addEventListener('click', () => {
+        if (pendingRemoveRow) {
+          const name = pendingRemoveRow.getAttribute('data-manager-name');
+          pendingRemoveRow.remove();
+          pendingRemoveRow = null;
+          removeModal.hidden = true;
+          updateListState();
+          showBanner('success', name + ' was removed and their access has been revoked.');
+        }
+      });
+
+      updateListState();
+    })();
+  </script>
+
+
+</body></html>

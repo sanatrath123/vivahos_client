@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VivahOS - Budget &amp; Vendors</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#EBE0D6',
+            'card-bg': '#F5EFEA',
+            'hairline': '#E8DFD5',
+            'obsidian': '#0E0E0E',
+            'dark-charcoal': '#141414',
+            'coral': '#E85D2F',
+            'warm-taupe': '#6B6560',
+            'muted-nav': '#A3A3A3',
+            'status-mint-bg': '#E6F7ED',
+            'status-mint-text': '#1E7E45',
+            'status-amber-bg': '#FEF3E2',
+            'status-amber-text': '#B4690E',
+            'status-red-bg': '#FEECEB',
+            'status-red-text': '#C93B3B',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          borderRadius: {
+            '2xl': '20px',
+            'pill': '9999px',
+          }
+        }
+      }
+    };
+  </script>
+<!-- Custom Styles for Typography & Fine Adjustments -->
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #EBE0D6;
+    }
+    .font-num {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-dark-charcoal antialiased m-0 p-0 selection:bg-coral selection:text-white">
+<!-- Outer Application Wrapper (1440x900 desktop canvas) -->
+<div class="flex min-h-screen w-full min-w-[1440px]">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-[236px] bg-obsidian text-white shrink-0 flex flex-col justify-between p-4 relative z-20" data-purpose="navigation-sidebar">
+<!-- Top Brand & Navigation Block -->
+<div>
+<!-- Logo and Collapse Toggle -->
+<div class="flex items-center justify-between pt-1 pb-6 px-1">
+<!-- Logo -->
+<div class="flex items-center gap-2.5">
+<svg class="w-6 h-6 text-coral shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<circle cx="9" cy="12" r="6"></circle>
+<circle cx="15" cy="12" r="6"></circle>
+</svg>
+<div class="font-display font-semibold text-lg tracking-tight flex items-center">
+<span class="text-white">Vivah</span><span class="text-coral">OS</span>
+</div>
+</div>
+<!-- Collapse Sidebar Icon Button -->
+<button aria-label="Collapse Sidebar" class="w-6 h-6 rounded-full bg-white text-obsidian flex items-center justify-center -mr-7 shadow-sm hover:scale-105 transition-transform z-30" type="button">
+<svg class="w-3.5 h-3.5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Add Ceremony Action Pill -->
+<div class="mb-5">
+<button class="w-full bg-white text-obsidian font-display font-semibold text-sm py-2.5 px-3 rounded-pill flex items-center gap-2.5 transition hover:bg-neutral-100 shadow-sm" type="button">
+<span class="w-6 h-6 rounded-full bg-coral text-white flex items-center justify-center text-sm font-bold leading-none shrink-0">+</span>
+<span>Add Ceremony</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1.5 font-medium text-sm" data-purpose="primary-navigation">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-pill text-muted-nav hover:text-white transition group" href="#">
+<svg class="w-4 h-4 shrink-0 text-muted-nav group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="7" rx="1" width="7" x="3" y="3"></rect>
+<rect height="7" rx="1" width="7" x="14" y="3"></rect>
+<rect height="7" rx="1" width="7" x="14" y="14"></rect>
+<rect height="7" rx="1" width="7" x="3" y="14"></rect>
+</svg>
+<span>Dashboard</span>
+</a>
+<!-- Ceremonies (Inactive) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-pill text-muted-nav hover:text-white transition group" href="#">
+<svg class="w-4 h-4 shrink-0 text-muted-nav group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
+<line x1="16" x2="16" y1="2" y2="6"></line>
+<line x1="8" x2="8" y1="2" y2="6"></line>
+<line x1="3" x2="21" y1="10" y2="10"></line>
+</svg>
+<span>Ceremonies</span>
+</a>
+<!-- Budget & Vendors (Active) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-pill bg-white text-obsidian font-semibold transition shadow-sm" href="#">
+<svg class="w-4 h-4 shrink-0 text-coral" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Budget &amp; Vendors</span>
+</a>
+<!-- Guest List (Inactive) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-pill text-muted-nav hover:text-white transition group" href="#">
+<svg class="w-4 h-4 shrink-0 text-muted-nav group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Guest List</span>
+</a>
+<!-- Photo Gallery (Inactive) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-pill text-muted-nav hover:text-white transition group" href="#">
+<svg class="w-4 h-4 shrink-0 text-muted-nav group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<circle cx="8.5" cy="8.5" r="1.5"></circle>
+<polyline points="21 15 16 10 5 21"></polyline>
+</svg>
+<span>Photo Gallery</span>
+</a>
+<!-- Managers (Inactive) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-pill text-muted-nav hover:text-white transition group" href="#">
+<svg class="w-4 h-4 shrink-0 text-muted-nav group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Managers</span>
+</a>
+<!-- Live Stream (Inactive) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-pill text-muted-nav hover:text-white transition group" href="#">
+<svg class="w-4 h-4 shrink-0 text-muted-nav group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4.93 19.07a10 10 0 010-14.14M2.1 21.9a14 14 0 010-19.8m16.97 19.8a14 14 0 000-19.8m-2.83 2.83a10 10 0 010 14.14M12 12a1 1 0 100-2 1 1 0 000 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Live Stream</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-pill text-muted-nav hover:text-white transition group" href="#">
+<svg class="w-4 h-4 shrink-0 text-muted-nav group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<line x1="4" x2="4" y1="21" y2="14"></line>
+<line x1="4" x2="4" y1="10" y2="3"></line>
+<line x1="12" x2="12" y1="21" y2="12"></line>
+<line x1="12" x2="12" y1="8" y2="3"></line>
+<line x1="20" x2="20" y1="21" y2="16"></line>
+<line x1="20" x2="20" y1="12" y2="3"></line>
+<line x1="1" x2="7" y1="14" y2="14"></line>
+<line x1="9" x2="15" y1="8" y2="8"></line>
+<line x1="17" x2="23" y1="16" y2="16"></line>
+</svg>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Pinned Action -->
+<div class="pt-4 pb-1 pl-1">
+<button aria-label="Help &amp; Support" class="w-8 h-8 rounded-full bg-coral text-white font-bold flex items-center justify-center text-sm shadow hover:opacity-90 transition" type="button">
+          ?
+        </button>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContentArea -->
+<main class="flex-1 bg-canvas px-8 py-6 flex flex-col gap-6 overflow-y-auto max-w-[1204px]" data-purpose="budget-main-content">
+<!-- BEGIN: HeaderRow -->
+<header class="flex items-center justify-between">
+<!-- Title & Access Chip -->
+<div class="flex items-center gap-3">
+<h1 class="font-display font-bold text-2xl text-dark-charcoal tracking-tight">Budget &amp; Vendors</h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill bg-[#F5EFEA] text-warm-taupe text-xs font-medium border border-hairline/80">
+<svg class="w-3 h-3 text-warm-taupe" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0110 0v4"></path>
+</svg>
+            Private · Host Only
+          </span>
+</div>
+<!-- Right Side Actions -->
+<div class="flex items-center gap-3">
+<!-- Edit Master Budget Button -->
+<button class="inline-flex items-center gap-2 bg-white text-dark-charcoal text-xs font-semibold px-4 py-2.5 rounded-pill shadow-sm hover:bg-neutral-50 transition border border-transparent" type="button">
+<svg class="w-3.5 h-3.5 text-dark-charcoal stroke-[2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+            Edit Master Budget
+          </button>
+<!-- Add Vendor Button -->
+<button class="inline-flex items-center gap-2 bg-coral text-white text-xs font-semibold px-4 py-2.5 rounded-pill shadow-sm hover:opacity-95 transition" type="button">
+<svg class="w-3.5 h-3.5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+            Add Vendor
+          </button>
+<!-- Host Profile Badge -->
+<div class="inline-flex items-center gap-2.5 bg-white pl-1.5 pr-3 py-1 rounded-pill shadow-sm cursor-pointer hover:bg-neutral-50 transition">
+<div class="w-7 h-7 rounded-full bg-coral text-white font-display font-bold text-xs flex items-center justify-center shrink-0">
+              AS
+            </div>
+<div class="flex flex-col text-left leading-tight pr-1">
+<span class="text-xs font-semibold text-dark-charcoal">Aarav Sharma</span>
+<span class="text-[10px] text-warm-taupe">Host Admin</span>
+</div>
+<svg class="w-3.5 h-3.5 text-warm-taupe ml-0.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+</header>
+<!-- END: HeaderRow -->
+<!-- BEGIN: OverBudgetNotificationStrip -->
+<section class="h-11 px-4 bg-[#FEF2F2] border border-[#DC2626] rounded-[14px] flex items-center justify-between text-xs select-none" data-purpose="budget-warning-banner">
+<div class="flex items-center gap-2.5 text-[#B91C1C] truncate">
+<svg class="w-4 h-4 shrink-0 text-[#DC2626]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-bold">Over budget by ₹1,50,000</span>
+<span class="text-neutral-400">·</span>
+<span class="text-[#991B1B] font-normal truncate">₹26,50,000 total vendor contracts exceed your ₹25,00,000 Master Budget.</span>
+</div>
+<button class="shrink-0 bg-white text-[#DC2626] font-semibold text-[11px] px-3.5 py-1 rounded-pill border border-[#DC2626]/20 hover:bg-[#FEF2F2] transition shadow-2xs" type="button">
+          Increase Budget
+        </button>
+</section>
+<!-- END: OverBudgetNotificationStrip -->
+<!-- BEGIN: FinancialKpiCards -->
+<section class="grid grid-cols-4 gap-4" data-purpose="financial-kpi-summary">
+<!-- Card 1: Master Budget -->
+<article class="bg-card-bg p-5 rounded-2xl flex flex-col justify-between h-[126px]">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-warm-taupe">Master Budget</span>
+<div class="w-7 h-7 rounded-full bg-[#B88CE2]/20 text-[#8B48D1] flex items-center justify-center">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="14" rx="2" width="20" x="2" y="5"></rect>
+<line x1="2" x2="22" y1="10" y2="10"></line>
+</svg>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-display font-bold text-2xl text-dark-charcoal font-num tracking-tight leading-tight">₹25,00,000</span>
+<button aria-label="Edit Master Budget" class="text-warm-taupe hover:text-dark-charcoal transition" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<p class="text-[11px] text-warm-taupe mt-1">Planned spending cap</p>
+</div>
+</article>
+<!-- Card 2: Total Vendor Cost -->
+<article class="bg-card-bg p-5 rounded-2xl flex flex-col justify-between h-[126px]">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-warm-taupe">Total Vendor Cost</span>
+<div class="w-7 h-7 rounded-full bg-[#E5734E]/20 text-[#E5734E] flex items-center justify-center">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<div>
+<span class="font-display font-bold text-2xl text-dark-charcoal font-num tracking-tight leading-tight">₹26,50,000</span>
+<p class="text-[11px] font-medium text-status-red-text mt-1 flex items-center gap-1">
+<span>▲</span> ₹1.5L over budget · 5 vendors
+            </p>
+</div>
+</article>
+<!-- Card 3: Total Paid -->
+<article class="bg-card-bg p-5 rounded-2xl flex flex-col justify-between h-[126px]">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-warm-taupe">Total Paid</span>
+<div class="w-7 h-7 rounded-full bg-[#34D399]/20 text-status-mint-text flex items-center justify-center">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<div>
+<span class="font-display font-bold text-2xl text-dark-charcoal font-num tracking-tight leading-tight">₹9,00,000</span>
+<p class="text-[11px] font-medium text-status-mint-text mt-1">34% of contracts settled</p>
+</div>
+</article>
+<!-- Card 4: Total Pending -->
+<article class="bg-card-bg p-5 rounded-2xl flex flex-col justify-between h-[126px]">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-warm-taupe">Total Pending</span>
+<div class="w-7 h-7 rounded-full bg-[#E8B759]/25 text-[#B4690E] flex items-center justify-center">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+</div>
+<div>
+<span class="font-display font-bold text-2xl text-dark-charcoal font-num tracking-tight leading-tight">₹17,50,000</span>
+<p class="text-[11px] font-medium text-status-amber-text mt-1">5 scheduled payments remaining</p>
+</div>
+</article>
+</section>
+<!-- END: FinancialKpiCards -->
+<!-- BEGIN: FilterBar -->
+<section class="flex items-center justify-between pt-1" data-purpose="vendor-category-filters">
+<!-- Category Pill Buttons -->
+<div class="flex items-center gap-2">
+<button class="bg-obsidian text-white text-xs font-semibold px-4 py-1.5 rounded-pill shadow-xs" type="button">
+            All (5)
+          </button>
+<button class="bg-white text-dark-charcoal text-xs font-medium px-4 py-1.5 rounded-pill hover:bg-neutral-50 transition shadow-xs" type="button">
+            Venue (1)
+          </button>
+<button class="bg-white text-dark-charcoal text-xs font-medium px-4 py-1.5 rounded-pill hover:bg-neutral-50 transition shadow-xs" type="button">
+            Catering (1)
+          </button>
+<button class="bg-white text-dark-charcoal text-xs font-medium px-4 py-1.5 rounded-pill hover:bg-neutral-50 transition shadow-xs" type="button">
+            Decor (1)
+          </button>
+<button class="bg-white text-dark-charcoal text-xs font-medium px-4 py-1.5 rounded-pill hover:bg-neutral-50 transition shadow-xs" type="button">
+            Photography (1)
+          </button>
+<button class="bg-white text-dark-charcoal text-xs font-medium px-4 py-1.5 rounded-pill hover:bg-neutral-50 transition shadow-xs" type="button">
+            Makeup (1)
+          </button>
+</div>
+<!-- Meta Legend -->
+<span class="text-xs text-warm-taupe font-medium">
+          All amounts in INR (₹) · Dates in IST
+        </span>
+</section>
+<!-- END: FilterBar -->
+<!-- BEGIN: VendorLedgerTable -->
+<section class="bg-card-bg rounded-2xl p-6 pb-4" data-purpose="vendor-payment-schedule-ledger">
+<!-- Table Column Headers -->
+<div class="grid grid-cols-12 gap-4 pb-3 border-b border-hairline text-[11px] font-medium text-warm-taupe tracking-wider uppercase">
+<div class="col-span-3">Vendor &amp; Contact</div>
+<div class="col-span-2">Category</div>
+<div class="col-span-2">Agreed Price</div>
+<div class="col-span-2">Paid / Pending</div>
+<div class="col-span-2">Payment Plan</div>
+<div class="col-span-1 text-right pr-1">Actions</div>
+</div>
+<!-- Table Body Rows Container -->
+<div class="divide-y divide-hairline">
+<!-- ROW 1 (EXPANDED): Royal Feast Caterers -->
+<div class="py-4">
+<!-- Summary Row -->
+<div class="grid grid-cols-12 gap-4 items-center">
+<!-- Vendor Name & Phone -->
+<div class="col-span-3">
+<h2 class="font-display font-bold text-sm text-dark-charcoal">Royal Feast Caterers</h2>
+<div class="flex items-center gap-1.5 text-xs text-warm-taupe mt-0.5">
+<svg class="w-3 h-3 text-warm-taupe" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>+91 91234 56789</span>
+</div>
+</div>
+<!-- Category -->
+<div class="col-span-2">
+<span class="inline-flex px-2.5 py-1 rounded-pill bg-[#EBE0D6]/70 text-dark-charcoal text-xs font-medium">
+                  Catering
+                </span>
+</div>
+<!-- Agreed Price -->
+<div class="col-span-2 font-display font-bold text-sm text-dark-charcoal font-num">
+                ₹8,00,000
+              </div>
+<!-- Paid / Pending Status Ratio -->
+<div class="col-span-2 text-xs font-medium text-dark-charcoal flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-status-mint-text shrink-0"></span>
+<span>₹3.0L Paid</span>
+<span class="text-neutral-300">·</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-amber-text shrink-0"></span>
+<span class="text-status-amber-text">₹5.0L Left</span>
+</div>
+<!-- Payment Plan -->
+<div class="col-span-2">
+<span class="inline-flex px-2.5 py-1 rounded-pill bg-white text-xs font-medium text-warm-taupe border border-hairline/60">
+                  2 Installments
+                </span>
+</div>
+<!-- Action Icons -->
+<div class="col-span-1 flex items-center justify-end gap-2 pr-1 text-warm-taupe">
+<button aria-label="Collapse Details" class="p-1 hover:text-dark-charcoal" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 15l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Edit Vendor" class="p-1 hover:text-dark-charcoal" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Delete Vendor" class="p-1 hover:text-status-red-text" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Expanded Payment Schedule Tray -->
+<div class="bg-white rounded-xl border border-hairline p-4 mt-3 mb-1" data-purpose="payment-schedule-tray">
+<div class="text-[10px] font-bold text-warm-taupe tracking-wider uppercase mb-3">
+                PAYMENT SCHEDULE (2 STAGES)
+              </div>
+<div class="space-y-2.5">
+<!-- Stage 1 (Paid) -->
+<div class="flex items-center justify-between text-xs py-1.5 px-3 rounded-lg bg-[#FAF7F4]">
+<div class="flex items-center gap-3">
+<span class="font-medium text-dark-charcoal">Stage 1 · Advance Payment</span>
+<span class="text-neutral-300">|</span>
+<span class="text-warm-taupe">Scheduled: 25 Nov 2026 · 12:00 PM IST</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-display font-bold text-dark-charcoal font-num text-sm">₹3,00,000</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-pill bg-status-mint-bg text-status-mint-text text-[11px] font-semibold">
+                      Paid
+                    </span>
+<span class="text-[11px] text-status-mint-text flex items-center gap-1">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                      Paid on 24 Nov
+                    </span>
+</div>
+</div>
+<!-- Stage 2 (Pending) -->
+<div class="flex items-center justify-between text-xs py-1.5 px-3 rounded-lg bg-[#FAF7F4]">
+<div class="flex items-center gap-3">
+<span class="font-medium text-dark-charcoal">Stage 2 · Final Payment</span>
+<span class="text-neutral-300">|</span>
+<span class="text-warm-taupe">Scheduled: 10 Dec 2026 · 12:00 PM IST</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-display font-bold text-dark-charcoal font-num text-sm">₹5,00,000</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-pill bg-status-amber-bg text-status-amber-text text-[11px] font-semibold">
+                      Pending
+                    </span>
+<button class="bg-white text-dark-charcoal font-medium text-[11px] px-3 py-1 rounded-pill border border-hairline hover:bg-neutral-50 transition shadow-2xs" type="button">
+                      Mark Paid
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ROW 2 (EXPANDED): Suryaa Grand Lawns -->
+<div class="py-4">
+<!-- Summary Row -->
+<div class="grid grid-cols-12 gap-4 items-center">
+<!-- Vendor Name & Phone -->
+<div class="col-span-3">
+<h2 class="font-display font-bold text-sm text-dark-charcoal">Suryaa Grand Lawns</h2>
+<div class="flex items-center gap-1.5 text-xs text-warm-taupe mt-0.5">
+<svg class="w-3 h-3 text-warm-taupe" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>+91 98765 11223</span>
+</div>
+</div>
+<!-- Category -->
+<div class="col-span-2">
+<span class="inline-flex px-2.5 py-1 rounded-pill bg-[#EBE0D6]/70 text-dark-charcoal text-xs font-medium">
+                  Venue
+                </span>
+</div>
+<!-- Agreed Price -->
+<div class="col-span-2 font-display font-bold text-sm text-dark-charcoal font-num">
+                ₹9,00,000
+              </div>
+<!-- Paid / Pending Status Ratio -->
+<div class="col-span-2 text-xs font-medium text-dark-charcoal flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-status-mint-text shrink-0"></span>
+<span>₹4.5L Paid</span>
+<span class="text-neutral-300">·</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-amber-text shrink-0"></span>
+<span class="text-status-amber-text">₹4.5L Left</span>
+</div>
+<!-- Payment Plan -->
+<div class="col-span-2">
+<span class="inline-flex px-2.5 py-1 rounded-pill bg-white text-xs font-medium text-warm-taupe border border-hairline/60">
+                  2 Installments
+                </span>
+</div>
+<!-- Action Icons -->
+<div class="col-span-1 flex items-center justify-end gap-2 pr-1 text-warm-taupe">
+<button aria-label="Collapse Details" class="p-1 hover:text-dark-charcoal" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 15l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Edit Vendor" class="p-1 hover:text-dark-charcoal" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Delete Vendor" class="p-1 hover:text-status-red-text" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Expanded Payment Schedule Tray -->
+<div class="bg-white rounded-xl border border-hairline p-4 mt-3 mb-1" data-purpose="payment-schedule-tray">
+<div class="text-[10px] font-bold text-warm-taupe tracking-wider uppercase mb-3">
+                PAYMENT SCHEDULE (2 STAGES)
+              </div>
+<div class="space-y-2.5">
+<!-- Stage 1 (Paid) -->
+<div class="flex items-center justify-between text-xs py-1.5 px-3 rounded-lg bg-[#FAF7F4]">
+<div class="flex items-center gap-3">
+<span class="font-medium text-dark-charcoal">Stage 1 · Advance Payment</span>
+<span class="text-neutral-300">|</span>
+<span class="text-warm-taupe">Scheduled: 20 Nov 2026 · 11:00 AM IST</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-display font-bold text-dark-charcoal font-num text-sm">₹4,50,000</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-pill bg-status-mint-bg text-status-mint-text text-[11px] font-semibold">
+                      Paid
+                    </span>
+<span class="text-[11px] text-status-mint-text flex items-center gap-1">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                      Paid on 19 Nov
+                    </span>
+</div>
+</div>
+<!-- Stage 2 (Pending) -->
+<div class="flex items-center justify-between text-xs py-1.5 px-3 rounded-lg bg-[#FAF7F4]">
+<div class="flex items-center gap-3">
+<span class="font-medium text-dark-charcoal">Stage 2 · Final Payment</span>
+<span class="text-neutral-300">|</span>
+<span class="text-warm-taupe">Scheduled: 11 Dec 2026 · 4:00 PM IST</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-display font-bold text-dark-charcoal font-num text-sm">₹4,50,000</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-pill bg-status-amber-bg text-status-amber-text text-[11px] font-semibold">
+                      Pending
+                    </span>
+<button class="bg-white text-dark-charcoal font-medium text-[11px] px-3 py-1 rounded-pill border border-hairline hover:bg-neutral-50 transition shadow-2xs" type="button">
+                      Mark Paid
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ROW 3 (COLLAPSED): Bloom & Marigold Decor -->
+<div class="py-4">
+<div class="grid grid-cols-12 gap-4 items-center">
+<div class="col-span-3">
+<h2 class="font-display font-bold text-sm text-dark-charcoal">Bloom &amp; Marigold Decor</h2>
+<div class="flex items-center gap-1.5 text-xs text-warm-taupe mt-0.5">
+<svg class="w-3 h-3 text-warm-taupe" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>+91 98111 44556</span>
+</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex px-2.5 py-1 rounded-pill bg-[#EBE0D6]/70 text-dark-charcoal text-xs font-medium">
+                  Decor
+                </span>
+</div>
+<div class="col-span-2 font-display font-bold text-sm text-dark-charcoal font-num">
+                ₹4,50,000
+              </div>
+<div class="col-span-2 text-xs font-medium text-dark-charcoal flex items-center gap-1.5">
+<span class="text-warm-taupe">₹0 Paid</span>
+<span class="text-neutral-300">·</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-amber-text shrink-0"></span>
+<span class="text-status-amber-text">₹4.5L Left</span>
+</div>
+<div class="col-span-2">
+<span class="inline-flex px-2.5 py-1 rounded-pill bg-white text-xs font-medium text-warm-taupe border border-hairline/60">
+                  2 Installments
+                </span>
+</div>
+<div class="col-span-1 flex items-center justify-end gap-2 pr-1 text-warm-taupe">
+<button aria-label="Expand Details" class="p-1 hover:text-dark-charcoal" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Edit Vendor" class="p-1 hover:text-dark-charcoal" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Delete Vendor" class="p-1 hover:text-status-red-text" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+<!-- ROW 4 (COLLAPSED): LensCraft Studio -->
+<div class="py-4">
+<div class="grid grid-cols-12 gap-4 items-center">
+<div class="col-span-3">
+<h2 class="font-display font-bold text-sm text-dark-charcoal">LensCraft Studio</h2>
+<div class="flex items-center gap-1.5 text-xs text-warm-taupe mt-0.5">
+<svg class="w-3 h-3 text-warm-taupe" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>+91 99220 77889</span>
+</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex px-2.5 py-1 rounded-pill bg-[#EBE0D6]/70 text-dark-charcoal text-xs font-medium">
+                  Photography
+                </span>
+</div>
+<div class="col-span-2 font-display font-bold text-sm text-dark-charcoal font-num">
+                ₹3,50,000
+              </div>
+<div class="col-span-2 text-xs font-medium text-dark-charcoal flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-status-mint-text shrink-0"></span>
+<span>₹1.5L Paid</span>
+<span class="text-neutral-300">·</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-amber-text shrink-0"></span>
+<span class="text-status-amber-text">₹2.0L Left</span>
+</div>
+<div class="col-span-2">
+<span class="inline-flex px-2.5 py-1 rounded-pill bg-white text-xs font-medium text-warm-taupe border border-hairline/60">
+                  2 Installments
+                </span>
+</div>
+<div class="col-span-1 flex items-center justify-end gap-2 pr-1 text-warm-taupe">
+<button aria-label="Expand Details" class="p-1 hover:text-dark-charcoal" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Edit Vendor" class="p-1 hover:text-dark-charcoal" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Delete Vendor" class="p-1 hover:text-status-red-text" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+<!-- ROW 5 (COLLAPSED): Glow Bridal Studio -->
+<div class="py-4">
+<div class="grid grid-cols-12 gap-4 items-center">
+<div class="col-span-3">
+<h2 class="font-display font-bold text-sm text-dark-charcoal">Glow Bridal Studio</h2>
+<div class="flex items-center gap-1.5 text-xs text-warm-taupe mt-0.5">
+<svg class="w-3 h-3 text-warm-taupe" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>+91 97331 66554</span>
+</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex px-2.5 py-1 rounded-pill bg-[#EBE0D6]/70 text-dark-charcoal text-xs font-medium">
+                  Makeup
+                </span>
+</div>
+<div class="col-span-2 font-display font-bold text-sm text-dark-charcoal font-num">
+                ₹1,50,000
+              </div>
+<div class="col-span-2 text-xs font-medium text-dark-charcoal flex items-center gap-1.5">
+<span class="text-warm-taupe">₹0 Paid</span>
+<span class="text-neutral-300">·</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-amber-text shrink-0"></span>
+<span class="text-status-amber-text">₹1.5L Left</span>
+</div>
+<div class="col-span-2">
+<span class="inline-flex px-2.5 py-1 rounded-pill bg-white text-xs font-medium text-warm-taupe border border-hairline/60">
+                  Single Payment
+                </span>
+</div>
+<div class="col-span-1 flex items-center justify-end gap-2 pr-1 text-warm-taupe">
+<button aria-label="Expand Details" class="p-1 hover:text-dark-charcoal" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Edit Vendor" class="p-1 hover:text-dark-charcoal" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Delete Vendor" class="p-1 hover:text-status-red-text" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: VendorLedgerTable -->
+</main>
+<!-- END: MainContentArea -->
+</div>
+</body></html>

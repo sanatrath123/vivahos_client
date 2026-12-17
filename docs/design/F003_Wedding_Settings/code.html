@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings — VivahOS Admin Workspace</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#c9c6c5",
+            "primary-container": "#cc491c",
+            "outline": "#8d7169",
+            "on-background": "#1f1b17",
+            "inverse-primary": "#ffb59e",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#1f1b17",
+            "on-primary-fixed-variant": "#852400",
+            "tertiary": "#006a35",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#1c1b1b",
+            "surface": "#fff8f4",
+            "surface-dim": "#e1d8d2",
+            "outline-variant": "#e1bfb6",
+            "inverse-surface": "#34302b",
+            "on-tertiary-fixed-variant": "#005228",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#27854b",
+            "background": "#fff8f4",
+            "secondary-container": "#e5e2e1",
+            "surface-container-highest": "#eae1da",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#fbf2eb",
+            "on-primary-container": "#fffbff",
+            "on-secondary-container": "#656464",
+            "primary-fixed": "#ffdbd0",
+            "secondary": "#5f5e5e",
+            "on-secondary-fixed-variant": "#474646",
+            "on-surface-variant": "#59413a",
+            "on-tertiary-container": "#f6fff4",
+            "primary-fixed-dim": "#ffb59e",
+            "on-primary": "#ffffff",
+            "surface-bright": "#fff8f4",
+            "surface-tint": "#ad3303",
+            "primary": "#a93101",
+            "error": "#ba1a1a",
+            "surface-variant": "#eae1da",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#e5e2e1",
+            "surface-container-high": "#f0e6e0",
+            "on-primary-fixed": "#3a0b00",
+            "tertiary-fixed-dim": "#7fda97",
+            "inverse-on-surface": "#f8efe8",
+            "surface-container": "#f5ece6",
+            "tertiary-fixed": "#9af7b1",
+            "on-tertiary-fixed": "#00210c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin-mobile": "1rem",
+            "gutter": "1.25rem",
+            "gutter-mobile": "0.75rem",
+            "space-sm": "0.5rem",
+            "margin": "1.75rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-kpi-mobile": ["Plus Jakarta Sans"],
+            "headline-kpi": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "badge-label": ["Inter"],
+            "amount-lg": ["Inter"],
+            "title-md": ["Plus Jakarta Sans"],
+            "table-data": ["Inter"],
+            "amount-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-kpi-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-kpi": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "badge-label": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "amount-lg": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "table-data": ["12px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "amount-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-highest text-on-surface font-body-md text-body-md antialiased min-h-screen">
+<!-- Left Navigation Sidebar (236px fixed) -->
+<aside class="docked fixed left-0 top-0 h-screen w-[236px] bg-inverse-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline hidden md:block z-30">
+<div class="flex flex-col justify-between h-full px-space-md py-space-lg">
+<!-- Top Brand + CTA + Nav -->
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm">
+<div aria-label="VivahOS Logo" class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<svg class="w-5 h-5 text-on-primary-container" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<circle cx="9.5" cy="12" r="5.5"></circle>
+<circle cx="14.5" cy="12" r="5.5"></circle>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-inverse-on-surface dark:text-inverse-on-surface leading-none">VivahOS</span>
+<span class="font-table-data text-table-data text-secondary-fixed-dim mt-0.5">Admin Workspace</span>
+</div>
+</div>
+<!-- Primary Sidebar CTA -->
+<button class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full py-2 px-space-md font-badge-label text-badge-label flex items-center justify-center gap-1.5 hover:bg-surface-container transition-colors duration-200" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span>
+<span>Add Ceremony</span>
+</button>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim dark:text-secondary-fixed-dim hover:text-inverse-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim dark:text-secondary-fixed-dim hover:text-inverse-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">celebration</span>
+<span>Ceremonies</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim dark:text-secondary-fixed-dim hover:text-inverse-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Guests</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim dark:text-secondary-fixed-dim hover:text-inverse-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span>Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-secondary-fixed-dim dark:text-secondary-fixed-dim hover:text-inverse-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Budget</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-space-sm py-2.5 rounded-full bg-surface-container-lowest/10 text-inverse-on-surface dark:text-inverse-on-surface font-semibold transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Workspace Footer -->
+<div class="px-space-sm pt-space-md border-t border-outline/30">
+<p class="font-table-data text-table-data text-secondary-fixed-dim">Workspace v2.4 · IST</p>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Area -->
+<div class="md:pl-[236px] min-h-screen flex flex-col">
+<!-- Minimal Top Header Bar -->
+<header class="docked full-width top-0 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky z-20">
+<div class="flex justify-between items-center w-full px-margin py-space-md">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">Settings</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-badge-label text-badge-label">
+<span class="material-symbols-outlined" style="font-size: 14px;">lock</span>
+<span>Private Host Only</span>
+</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center font-badge-label text-badge-label">
+              AS
+            </div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Aarav Sharma · Host Admin</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Command Canvas -->
+<main class="flex-1 px-margin-mobile md:px-margin py-space-xl">
+<div class="max-w-[820px] mx-auto flex flex-col gap-space-lg">
+<!-- Status Banner / Feedback Area -->
+<div aria-live="polite" class="hidden rounded-xl px-4 py-3 border flex items-center justify-between transition-all duration-200" id="status-banner" role="status">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined" id="status-icon" style="font-size: 18px;"></span>
+<span class="font-body-md text-body-md font-medium" id="status-text"></span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface font-badge-label text-badge-label" id="dismiss-banner" type="button">Dismiss</button>
+</div>
+<form class="flex flex-col gap-space-lg" id="settings-form" novalidate="">
+<!-- Card 1: Wedding Details -->
+<section class="bg-surface-container-low rounded-[20px] p-space-lg border border-outline-variant flex flex-col gap-space-lg">
+<div class="pb-space-md border-b border-outline-variant">
+<h2 class="font-title-md text-title-md text-on-surface">Wedding Details</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Core identity and primary date for your wedding workspace.</p>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Full-width Wedding Title -->
+<div class="flex flex-col gap-1.5">
+<label class="font-body-md text-body-md font-medium text-on-surface" for="wedding-title">Wedding Title</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary-container focus:ring-0 transition-colors" id="wedding-title" name="weddingTitle" required="" type="text" value="Aarav &amp; Meera's Royal Wedding"/>
+<p class="font-table-data text-table-data text-on-surface-variant" id="title-helper">
+                  Displayed on private host reports and ceremony schedules.
+                </p>
+</div>
+<!-- 2-Column Bride & Groom Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-1.5">
+<label class="font-body-md text-body-md font-medium text-on-surface" for="bride-name">Bride's Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary-container focus:ring-0 transition-colors" id="bride-name" name="brideName" required="" type="text" value="Meera Nair"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-body-md text-body-md font-medium text-on-surface" for="groom-name">Groom's Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary-container focus:ring-0 transition-colors" id="groom-name" name="groomName" required="" type="text" value="Aarav Sharma"/>
+</div>
+</div>
+<!-- Primary Wedding Date (IST) -->
+<div class="flex flex-col gap-1.5 md:w-1/2 md:pr-2.5">
+<label class="font-body-md text-body-md font-medium text-on-surface" for="wedding-date">Primary Wedding Date (IST)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-size: 18px;">calendar_today</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary-container focus:ring-0 transition-colors" id="wedding-date" name="weddingDate" required="" type="text" value="15 Dec 2026"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Card 2: Budget Settings -->
+<section class="bg-surface-container-low rounded-[20px] p-space-lg border border-outline-variant flex flex-col gap-space-lg">
+<div class="pb-space-md border-b border-outline-variant">
+<h2 class="font-title-md text-title-md text-on-surface">Budget Settings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Configure your master financial guardrail for all ceremonies.</p>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-body-md text-body-md font-medium text-on-surface" for="master-budget">Master Wedding Budget (INR)</label>
+<div class="relative md:w-1/2">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-amount-md text-amount-md text-on-surface select-none">₹</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-8 pr-3.5 py-2.5 font-amount-md text-amount-md tabular-nums text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary-container focus:ring-0 transition-colors" id="master-budget" inputmode="numeric" name="masterBudget" required="" type="text" value="25,00,000"/>
+</div>
+<p class="font-table-data text-table-data text-on-surface-variant mt-1">
+                Sets your private spending cap across all vendor contracts and payment milestones. Strictly hidden from Ceremony Managers and Guests.
+              </p>
+</div>
+</section>
+<!-- Bottom Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-md pt-space-sm">
+<div class="flex items-center gap-2">
+<button class="font-table-data text-table-data text-on-surface-variant hover:text-on-surface underline underline-offset-2" id="simulate-error-btn" type="button">
+                Preview validation error
+              </button>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface rounded-full px-5 py-2.5 font-body-md text-body-md font-medium hover:bg-surface-container transition-colors duration-200" id="cancel-btn" type="button">
+                Cancel Changes
+              </button>
+<button class="bg-primary-container text-on-primary-container rounded-full px-6 py-2.5 font-body-md text-body-md font-medium hover:opacity-90 transition-opacity duration-200 inline-flex items-center gap-2" id="save-btn" type="submit">
+<span id="save-btn-text">Save Changes</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+</main>
+</div>
+<script>
+    const form = document.getElementById('settings-form');
+    const saveBtn = document.getElementById('save-btn');
+    const saveBtnText = document.getElementById('save-btn-text');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const simulateErrorBtn = document.getElementById('simulate-error-btn');
+    const statusBanner = document.getElementById('status-banner');
+    const statusIcon = document.getElementById('status-icon');
+    const statusText = document.getElementById('status-text');
+    const dismissBanner = document.getElementById('dismiss-banner');
+    const titleInput = document.getElementById('wedding-title');
+    const titleHelper = document.getElementById('title-helper');
+
+    const initialValues = {
+      weddingTitle: "Aarav & Meera's Royal Wedding",
+      brideName: "Meera Nair",
+      groomName: "Aarav Sharma",
+      weddingDate: "15 Dec 2026",
+      masterBudget: "25,00,000"
+    };
+
+    function showBanner(type, message) {
+      statusBanner.classList.remove(
+        'hidden',
+        'bg-tertiary-fixed', 'border-tertiary', 'text-on-tertiary-fixed-variant',
+        'bg-error-container', 'border-error', 'text-on-error-container',
+        'bg-surface-container-lowest', 'border-outline-variant', 'text-on-surface'
+      );
+
+      if (type === 'success') {
+        statusBanner.classList.add('bg-tertiary-fixed', 'border-tertiary', 'text-on-tertiary-fixed-variant');
+        statusIcon.textContent = 'check_circle';
+      } else if (type === 'error') {
+        statusBanner.classList.add('bg-error-container', 'border-error', 'text-on-error-container');
+        statusIcon.textContent = 'error';
+      } else {
+        statusBanner.classList.add('bg-surface-container-lowest', 'border-outline-variant', 'text-on-surface');
+        statusIcon.textContent = 'autorenew';
+      }
+      statusText.textContent = message;
+    }
+
+    dismissBanner.addEventListener('click', () => {
+      statusBanner.classList.add('hidden');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!titleInput.value.trim()) {
+        titleInput.classList.add('border-error');
+        titleHelper.textContent = 'Wedding Title is required before saving.';
+        titleHelper.classList.remove('text-on-surface-variant');
+        titleHelper.classList.add('text-error');
+        showBanner('error', 'Please fix the highlighted fields before saving.');
+        return;
+      }
+
+      titleInput.classList.remove('border-error');
+      titleHelper.textContent = 'Displayed on private host reports and ceremony schedules.';
+      titleHelper.classList.remove('text-error');
+      titleHelper.classList.add('text-on-surface-variant');
+
+      saveBtn.disabled = true;
+      saveBtnText.textContent = 'Saving...';
+      showBanner('loading', 'Saving...');
+
+      setTimeout(() => {
+        saveBtn.disabled = false;
+        saveBtnText.textContent = 'Save Changes';
+        showBanner('success', 'Changes saved');
+      }, 650);
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      document.getElementById('wedding-title').value = initialValues.weddingTitle;
+      document.getElementById('bride-name').value = initialValues.brideName;
+      document.getElementById('groom-name').value = initialValues.groomName;
+      document.getElementById('wedding-date').value = initialValues.weddingDate;
+      document.getElementById('master-budget').value = initialValues.masterBudget;
+      titleInput.classList.remove('border-error');
+      titleHelper.textContent = 'Displayed on private host reports and ceremony schedules.';
+      titleHelper.classList.remove('text-error');
+      titleHelper.classList.add('text-on-surface-variant');
+      statusBanner.classList.add('hidden');
+    });
+
+    simulateErrorBtn.addEventListener('click', () => {
+      titleInput.classList.add('border-error');
+      titleHelper.textContent = 'Wedding Title must be at least 3 characters.';
+      titleHelper.classList.remove('text-on-surface-variant');
+      titleHelper.classList.add('text-error');
+      showBanner('error', 'Validation error: please review Wedding Title.');
+    });
+  </script>
+</body></html>

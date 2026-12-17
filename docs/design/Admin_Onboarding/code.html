@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VivahOS — Host Workspace Setup</title>
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sand-canvas': '#EBE0D6',
+            'sand-border': '#E4D9CE',
+            'ivory-card': '#F5EFEA',
+            'jet-nav': '#0E0E0E',
+            'coral-accent': '#E85D2F',
+            'coral-hover': '#d64f23',
+            'text-primary': '#141414',
+            'text-muted': '#6B6560',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-resets">
+    /* Prevent root scrolling on standard 1440x900 viewport while remaining flexible */
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #EBE0D6;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Ensure clean form field styling */
+    input:focus {
+      outline: none;
+      border-color: #E85D2F !important;
+      ring-color: #E85D2F !important;
+      box-shadow: 0 0 0 1px #E85D2F;
+    }
+  </style>
+</head>
+<body class="bg-sand-canvas text-text-primary flex flex-col h-screen overflow-y-auto lg:overflow-hidden select-none">
+<!-- BEGIN: SlimTopNavigationBar -->
+<header class="w-full h-[68px] bg-jet-nav px-8 flex items-center justify-between border-b border-[#1A1A1A] flex-shrink-0 z-20">
+<!-- Brand Logo and Wordmark -->
+<div class="flex items-center gap-3">
+<!-- Interlocking Geometric Coral-Orange Emblem -->
+<div aria-label="VivahOS Logo" class="w-7 h-7 relative flex items-center justify-center">
+<svg class="w-7 h-7" fill="none" viewbox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+<circle cx="10" cy="14" r="6.5" stroke="#E85D2F" stroke-linecap="round" stroke-width="2.5"></circle>
+<circle cx="18" cy="14" r="6.5" stroke="#E85D2F" stroke-linecap="round" stroke-width="2.5"></circle>
+<circle cx="14" cy="14" fill="#E85D2F" r="2.2"></circle>
+</svg>
+</div>
+<div class="font-display font-semibold tracking-tight text-xl leading-none">
+<span class="text-white">Vivah</span><span class="text-coral-accent">OS</span>
+</div>
+</div>
+<!-- Signed-in Host Account Pill -->
+<div class="bg-[#1A1A1A] border border-[#2A2A2A] rounded-full px-3 py-1.5 flex items-center gap-2.5">
+<!-- Host Initials Avatar -->
+<div class="bg-coral-accent text-white text-xs font-semibold w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0">
+        AS
+      </div>
+<!-- Host Email -->
+<span class="text-sm text-[#D4D4D4] font-medium leading-none">aarav.sharma@gmail.com</span>
+<!-- Divider -->
+<div class="w-[1px] h-3.5 bg-[#2E2E2E]"></div>
+<!-- Sign Out Action -->
+<button class="text-[#A3A3A3] hover:text-white text-xs font-medium flex items-center gap-1.5 transition-colors focus:outline-none" type="button">
+<span>Sign out</span>
+<!-- Sign Out Exit Icon -->
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</header>
+<!-- END: SlimTopNavigationBar -->
+<!-- BEGIN: CenteredWorkspaceSetupCanvas -->
+<main class="flex-1 flex flex-col items-center justify-center px-4 py-4 sm:py-6 overflow-y-auto">
+<!-- Setup Card -->
+<div class="w-full max-w-[620px] bg-ivory-card border border-sand-border rounded-[24px] p-7 md:p-8 shadow-none" data-purpose="setup-form-card">
+<!-- Card Header Block -->
+<div class="mb-5">
+<!-- Step Pill Badge -->
+<div class="bg-white rounded-full px-3.5 py-1 text-xs font-medium text-text-primary inline-flex items-center gap-2 border border-sand-border mb-3">
+<span class="w-2 h-2 rounded-full bg-coral-accent inline-block"></span>
+<span>Step 1 of 1 · Workspace Setup</span>
+</div>
+<h1 class="text-[23px] font-bold font-display text-text-primary tracking-tight leading-tight">
+          Create your wedding workspace
+        </h1>
+<p class="text-sm text-text-muted mt-1">
+          Configure your core details to launch your private VivahOS command center.
+        </p>
+</div>
+<!-- Setup Form -->
+<form class="space-y-4" onsubmit="event.preventDefault();">
+<!-- Row 1: Bride's Name & Groom's Name -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-[11.5px] uppercase tracking-wide font-medium text-text-primary mb-1.5" for="bride-name">
+              Bride's Name
+            </label>
+<input class="w-full h-11 px-3.5 bg-white border border-sand-border rounded-lg text-sm text-text-primary font-medium focus:ring-0 focus:outline-none transition-colors" id="bride-name" type="text" value="Meera Nair"/>
+</div>
+<div>
+<label class="block text-[11.5px] uppercase tracking-wide font-medium text-text-primary mb-1.5" for="groom-name">
+              Groom's Name
+            </label>
+<input class="w-full h-11 px-3.5 bg-white border border-sand-border rounded-lg text-sm text-text-primary font-medium focus:ring-0 focus:outline-none transition-colors" id="groom-name" type="text" value="Aarav Sharma"/>
+</div>
+</div>
+<!-- Row 2: Wedding Title -->
+<div>
+<label class="block text-[11.5px] uppercase tracking-wide font-medium text-text-primary mb-1.5" for="wedding-title">
+            Wedding Title
+          </label>
+<input class="w-full h-11 px-3.5 bg-white border border-sand-border rounded-lg text-sm text-text-primary font-medium focus:ring-0 focus:outline-none transition-colors" id="wedding-title" type="text" value="Aarav &amp; Meera's Royal Wedding"/>
+</div>
+<!-- Row 3: Primary Wedding Date & Master Budget -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-[11.5px] uppercase tracking-wide font-medium text-text-primary mb-1.5" for="wedding-date">
+              Primary Wedding Date (IST)
+            </label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-text-muted">
+<!-- Calendar Icon -->
+<svg class="w-4 h-4 text-[#8C847D]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" stroke-width="2" width="18" x="3" y="4"></rect>
+<line stroke-width="2" x1="16" x2="16" y1="2" y2="6"></line>
+<line stroke-width="2" x1="8" x2="8" y1="2" y2="6"></line>
+<line stroke-width="2" x1="3" x2="21" y1="10" y2="10"></line>
+</svg>
+</span>
+<input class="w-full h-11 pl-10 pr-3.5 bg-white border border-sand-border rounded-lg text-sm text-text-primary font-medium focus:ring-0 focus:outline-none transition-colors" id="wedding-date" type="text" value="15 Dec 2026"/>
+</div>
+</div>
+<div>
+<label class="block text-[11.5px] uppercase tracking-wide font-medium text-text-primary mb-1.5" for="master-budget">
+              Master Budget (INR)
+            </label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none font-semibold text-sm text-text-primary">
+                ₹
+              </span>
+<input class="w-full h-11 pl-8 pr-3.5 bg-white border border-sand-border rounded-lg text-sm text-text-primary font-semibold tabular-nums focus:ring-0 focus:outline-none transition-colors" id="master-budget" type="text" value="25,00,000"/>
+</div>
+<!-- Privacy notice for budget -->
+<p class="flex items-center gap-1.5 text-[11px] text-text-muted mt-1">
+<svg class="w-3 h-3 text-[#8C847D]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<rect height="11" rx="2" ry="2" stroke-width="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Strictly private — hidden from Managers &amp; Guests</span>
+</p>
+</div>
+</div>
+<!-- Hairline Separation Line -->
+<hr class="border-t border-sand-border my-3.5"/>
+<!-- Row 4: Host Mobile Number & Hosting Side -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-[11.5px] uppercase tracking-wide font-medium text-text-primary mb-1.5" for="host-phone">
+              Host Mobile Number
+            </label>
+<div class="relative flex rounded-lg">
+<span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-sand-border bg-white text-text-muted text-xs font-semibold">
+                +91
+              </span>
+<input class="w-full h-11 px-3 bg-white border border-sand-border rounded-r-lg text-sm text-text-primary font-medium focus:ring-0 focus:outline-none transition-colors" id="host-phone" type="tel" value="98765 43210"/>
+</div>
+</div>
+<div>
+<label class="block text-[11.5px] uppercase tracking-wide font-medium text-text-primary mb-1.5">
+              Hosting Side
+            </label>
+<!-- 3-option Segmented Pill Control -->
+<div aria-label="Hosting Side Selection" class="bg-white border border-sand-border p-1 rounded-lg h-11 flex items-center gap-1" role="radiogroup">
+<button aria-checked="false" class="flex-1 text-xs font-medium text-text-muted px-2.5 py-1.5 rounded-md text-center hover:text-text-primary transition-colors focus:outline-none" role="radio" type="button">
+                Bride's Side
+              </button>
+<button aria-checked="true" class="flex-1 text-xs font-semibold bg-jet-nav text-white px-2.5 py-1.5 rounded-md text-center transition-all shadow-none focus:outline-none" role="radio" type="button">
+                Groom's Side
+              </button>
+<button aria-checked="false" class="flex-1 text-xs font-medium text-text-muted px-2.5 py-1.5 rounded-md text-center hover:text-text-primary transition-colors focus:outline-none" role="radio" type="button">
+                Joint
+              </button>
+</div>
+</div>
+</div>
+<!-- Submit Launch Action -->
+<div class="pt-2">
+<button class="w-full h-[50px] bg-coral-accent hover:bg-coral-hover text-white rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer focus:outline-none active:scale-[0.99]" type="submit">
+<span>Launch Wedding Workspace</span>
+<svg class="w-4 h-4 ml-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+</div>
+</form>
+</div>
+<!-- Canvas Footer Note -->
+<footer class="mt-4 text-center">
+<p class="text-xs text-text-muted font-normal tracking-normal">
+        One private workspace per host · All dates displayed in IST · Editable anytime in Settings
+      </p>
+</footer>
+</main>
+<!-- END: CenteredWorkspaceSetupCanvas -->
+</body></html>

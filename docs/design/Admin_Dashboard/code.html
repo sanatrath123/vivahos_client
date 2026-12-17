@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>VivahOS — Wedding Operating System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#EBE0D6',
+            ivory: '#F5EFEA',
+            obsidian: '#141414',
+            coral: '#E85D2F',
+            taupe: '#6B6560',
+            sidebar: '#0E0E0E',
+            divider: '#E4D9CE',
+            mintBg: '#D9F2E1',
+            mintText: '#1E7E45',
+            amberBg: '#FDEECC',
+            amberText: '#B4690E',
+            roseBg: '#FCE0E0',
+            roseText: '#C93B3B',
+          },
+          fontFamily: {
+            jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+            inter: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #EBE0D6;
+      color: #141414;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+      width: 1440px;
+      min-height: 900px;
+      overflow-x: hidden;
+    }
+    .font-num {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Radial tick marks generator for gauge */
+    .gauge-container {
+      position: relative;
+      width: 240px;
+      height: 125px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body class="flex bg-sand text-obsidian antialiased min-h-screen">
+
+  <!-- LEFT NAVIGATION SIDEBAR (236px fixed) -->
+  <aside class="w-[236px] bg-sidebar text-white flex flex-col justify-between shrink-0 min-h-screen relative p-5 select-none z-20">
+    
+    <!-- Collapse Arrow Overlapping Right Border -->
+    <button class="absolute -right-3 top-7 w-6 h-6 rounded-full bg-white text-obsidian shadow-md flex items-center justify-center hover:scale-105 transition-transform z-30 focus:outline-none" title="Collapse sidebar">
+      <svg class="w-3.5 h-3.5 stroke-[2.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Top Section: Brand + CTA + Nav -->
+    <div class="flex flex-col gap-6">
+      
+      <!-- Brand: Geometric Knot / Kernel Emblem + Wordmark -->
+      <div class="flex items-center gap-2.5 pt-1 px-1">
+        <div class="w-8 h-8 flex items-center justify-center shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+            <!-- Interlocking dual-circle kernel knot in Coral #E85D2F -->
+            <circle cx="12" cy="16" r="7" stroke="#E85D2F" stroke-width="2.5" />
+            <circle cx="20" cy="16" r="7" stroke="#E85D2F" stroke-width="2.5" stroke-dasharray="28 8" />
+            <circle cx="16" cy="16" r="2.2" fill="#E85D2F" />
+          </svg>
+        </div>
+        <div class="flex items-baseline tracking-tight">
+          <span class="font-jakarta font-bold text-[19px] text-white tracking-[-0.02em]">Vivah</span>
+          <span class="font-jakarta font-semibold text-[17px] text-coral ml-0.5 tracking-[0.04em]">OS</span>
+        </div>
+      </div>
+
+      <!-- Primary CTA: Add Ceremony Pill -->
+      <button class="w-full bg-white hover:bg-neutral-100 transition-colors text-obsidian rounded-full py-2.5 px-3.5 flex items-center gap-2.5 shadow-sm group">
+        <span class="w-6 h-6 rounded-full bg-coral flex items-center justify-center text-white text-base font-bold shrink-0 transition-transform group-hover:scale-110 leading-none pb-0.5">
+          +
+        </span>
+        <span class="font-jakarta font-bold text-[13px] tracking-tight text-obsidian">Add Ceremony</span>
+      </button>
+
+      <!-- Vertical Navigation Menu -->
+      <nav class="flex flex-col gap-1.5 pt-1">
+        
+        <!-- Active Dashboard -->
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-white text-obsidian font-jakarta font-bold text-[13.5px] shadow-sm">
+          <svg class="w-4 h-4 text-coral shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <!-- Ceremonies -->
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2 rounded-full text-[#A3A3A3] hover:text-white hover:bg-white/5 transition-colors font-medium text-[13.5px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Ceremonies</span>
+        </a>
+
+        <!-- Budget & Vendors -->
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2 rounded-full text-[#A3A3A3] hover:text-white hover:bg-white/5 transition-colors font-medium text-[13.5px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+            <circle cx="17" cy="14" r="1.5" />
+          </svg>
+          <span>Budget & Vendors</span>
+        </a>
+
+        <!-- Guest List -->
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2 rounded-full text-[#A3A3A3] hover:text-white hover:bg-white/5 transition-colors font-medium text-[13.5px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Guest List</span>
+        </a>
+
+        <!-- Photo Gallery -->
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2 rounded-full text-[#A3A3A3] hover:text-white hover:bg-white/5 transition-colors font-medium text-[13.5px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          <span>Photo Gallery</span>
+        </a>
+
+        <!-- Managers -->
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2 rounded-full text-[#A3A3A3] hover:text-white hover:bg-white/5 transition-colors font-medium text-[13.5px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <span>Managers</span>
+        </a>
+
+        <!-- Live Stream -->
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2 rounded-full text-[#A3A3A3] hover:text-white hover:bg-white/5 transition-colors font-medium text-[13.5px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" />
+          </svg>
+          <span>Live Stream</span>
+        </a>
+
+        <!-- Settings -->
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2 rounded-full text-[#A3A3A3] hover:text-white hover:bg-white/5 transition-colors font-medium text-[13.5px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <line x1="4" y1="21" x2="4" y2="14" />
+            <line x1="4" y1="10" x2="4" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12" y2="3" />
+            <line x1="20" y1="21" x2="20" y2="16" />
+            <line x1="20" y1="12" x2="20" y2="3" />
+            <line x1="1" y1="14" x2="7" y2="14" />
+            <line x1="9" y1="8" x2="15" y2="8" />
+            <line x1="17" y1="16" x2="23" y2="16" />
+          </svg>
+          <span>Settings</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <!-- Bottom Pinned: Help Button -->
+    <div class="pt-4 pb-1">
+      <button class="w-8 h-8 rounded-full bg-coral hover:bg-[#d44f24] transition-colors flex items-center justify-center text-white text-xs font-bold shadow-sm" title="Help & Support">
+        ?
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE CONTAINER -->
+  <main class="flex-1 flex flex-col p-6 min-w-0 max-w-[1204px]">
+    
+    <!-- 2. MINIMAL TOP HEADER BAR -->
+    <header class="flex items-center justify-between pb-4">
+      
+      <!-- Left: Title + Concise Workspace context -->
+      <div class="flex items-center gap-3">
+        <h1 class="font-jakarta font-bold text-[24px] text-obsidian tracking-tight">Dashboard</h1>
+        <span class="text-neutral-400 text-sm font-light">/</span>
+        <span class="font-inter font-medium text-[13.5px] text-taupe tracking-tight">Aarav &amp; Meera · 15 Dec 2026</span>
+      </div>
+
+      <!-- Right: Action Pills -->
+      <div class="flex items-center gap-2.5">
+        
+        <!-- Invite Link Button -->
+        <button class="bg-white hover:bg-neutral-50 border border-neutral-200/50 shadow-sm rounded-full px-3.5 py-1.5 flex items-center gap-2 text-obsidian text-[12.5px] font-medium transition-all">
+          <svg class="w-3.5 h-3.5 text-taupe" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>Invite Link</span>
+        </button>
+
+        <!-- Live Stream Icon Button -->
+        <button class="w-9 h-9 bg-white hover:bg-neutral-50 border border-neutral-200/50 shadow-sm rounded-full flex items-center justify-center relative text-obsidian transition-all" title="Live Stream Shortcut">
+          <svg class="w-4 h-4 text-taupe" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14M5 18h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z" />
+          </svg>
+          <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        </button>
+
+        <!-- Profile Chip -->
+        <div class="bg-white hover:bg-neutral-50 border border-neutral-200/50 shadow-sm rounded-full py-1 pl-1.5 pr-3 flex items-center gap-2.5 cursor-pointer transition-all">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-700 to-coral flex items-center justify-center text-white text-[11px] font-bold ring-1 ring-white">
+            AS
+          </div>
+          <div class="flex flex-col text-left leading-none">
+            <span class="font-jakarta font-bold text-[12px] text-obsidian tracking-tight">Aarav Sharma</span>
+            <span class="text-[10.5px] text-taupe font-medium mt-0.5">Host Admin</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-taupe ml-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- 3. SLIM OVER-BUDGET ALERT STRIP -->
+    <section class="mb-4">
+      <div class="bg-[#FEF2F2] border border-[#DC2626]/30 rounded-[14px] px-4 py-2 flex items-center justify-between shadow-xs">
+        <div class="flex items-center gap-2.5 text-[13px]">
+          <div class="w-5 h-5 rounded-full bg-red-100 flex items-center justify-center text-[#DC2626] shrink-0">
+            <svg class="w-3.5 h-3.5 stroke-[2.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <span class="font-jakarta font-bold text-[#991B1B]">Over budget by ₹1.5L</span>
+          <span class="text-neutral-400 font-light">·</span>
+          <span class="text-[#7F1D1D] font-medium font-num">₹26.5L committed of ₹25.0L limit</span>
+        </div>
+        <button class="bg-white hover:bg-red-50 text-[#C93B3B] text-[12px] font-semibold font-jakarta rounded-full px-3 py-1 shadow-xs border border-red-200 transition-colors">
+          Adjust Budget
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. ROW 1: OVERVIEW HEADER & 4 KPI CARDS -->
+    <section class="mb-4">
+      <div class="flex items-center justify-between mb-2.5 px-0.5">
+        <h2 class="font-jakarta font-bold text-[16px] text-obsidian tracking-tight">Overview</h2>
+        <span class="bg-white/80 border border-neutral-200/60 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-taupe font-num">
+          INR · IST
+        </span>
+      </div>
+
+      <!-- 4 KPI Cards Grid -->
+      <div class="grid grid-cols-4 gap-4">
+        
+        <!-- Card 1: Master Budget -->
+        <div class="bg-ivory rounded-[20px] p-5 flex flex-col justify-between shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-8 h-8 rounded-full bg-[#B88CE2]/20 flex items-center justify-center text-[#7E42B8]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="text-[12px] font-medium text-taupe block mb-0.5">Master Budget</span>
+            <div class="font-jakarta font-extrabold text-[22px] text-obsidian tracking-tight font-num">
+              ₹25,00,000
+            </div>
+            <div class="text-[11.5px] font-medium text-[#C93B3B] mt-1.5 flex items-center gap-1 font-num">
+              <span>▲</span>
+              <span>₹1.5L over limit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Vendor Paid -->
+        <div class="bg-ivory rounded-[20px] p-5 flex flex-col justify-between shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-8 h-8 rounded-full bg-[#E5734E]/20 flex items-center justify-center text-coral">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="text-[12px] font-medium text-taupe block mb-0.5">Vendor Paid</span>
+            <div class="flex items-baseline gap-1 font-num">
+              <span class="font-jakarta font-extrabold text-[22px] text-obsidian tracking-tight">₹9.0L</span>
+              <span class="text-[14px] text-taupe font-medium">/ ₹26.5L</span>
+            </div>
+            <div class="text-[11.5px] font-medium text-taupe mt-1.5 font-num">
+              ₹17.5L pending · 5 vendors
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Confirmed RSVPs -->
+        <div class="bg-ivory rounded-[20px] p-5 flex flex-col justify-between shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-8 h-8 rounded-full bg-[#6CA6D9]/20 flex items-center justify-center text-[#2A75B5]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="text-[12px] font-medium text-taupe block mb-0.5">Confirmed RSVPs</span>
+            <div class="flex items-baseline gap-1.5 font-num">
+              <span class="font-jakarta font-extrabold text-[22px] text-obsidian tracking-tight">540</span>
+              <span class="text-[14px] text-taupe font-medium">Guests</span>
+            </div>
+            <div class="text-[11.5px] font-medium text-emerald-700 mt-1.5 font-num">
+              160 attending · 70 pending
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Gallery Storage -->
+        <div class="bg-ivory rounded-[20px] p-5 flex flex-col justify-between shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-8 h-8 rounded-full bg-[#E8B759]/25 flex items-center justify-center text-[#B07E17]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="text-[12px] font-medium text-taupe block mb-0.5">Gallery Storage</span>
+            <div class="font-jakarta font-extrabold text-[22px] text-obsidian tracking-tight font-num">
+              1.42 GB
+            </div>
+            <div class="text-[11.5px] font-medium text-taupe mt-1.5 font-num">
+              384 photos
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. ROW 2: TWO-COLUMN GRID (65% Left / 35% Right) -->
+    <section class="grid grid-cols-12 gap-4 mb-4">
+      
+      <!-- Left Card: Ceremonies Table (col-span-8) -->
+      <div class="col-span-8 bg-ivory rounded-[20px] p-5 flex flex-col justify-between shadow-xs">
+        
+        <!-- Table Header Controls -->
+        <div class="flex items-center justify-between mb-3.5">
+          <h3 class="font-jakarta font-bold text-[15px] text-obsidian tracking-tight">Ceremonies</h3>
+          <div class="flex items-center gap-2">
+            <button class="bg-white hover:bg-neutral-50 border border-neutral-200/60 rounded-full px-3 py-1 text-[11.5px] font-medium text-obsidian flex items-center gap-1 shadow-2xs">
+              <span>Status</span>
+              <svg class="w-3 h-3 text-taupe" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <button class="bg-white hover:bg-neutral-50 border border-neutral-200/60 rounded-full px-3 py-1 text-[11.5px] font-medium text-obsidian flex items-center gap-1 shadow-2xs">
+              <span>Manager</span>
+              <svg class="w-3 h-3 text-taupe" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Column Borderless Table with clean dividers -->
+        <div class="w-full">
+          <!-- Column Headings -->
+          <div class="grid grid-cols-12 text-[11px] font-semibold text-taupe uppercase tracking-wider pb-2 border-b border-divider px-1">
+            <span class="col-span-4">Ceremony</span>
+            <span class="col-span-3">Manager</span>
+            <span class="col-span-3">Schedule (IST)</span>
+            <span class="col-span-2 text-right">Status</span>
+          </div>
+
+          <!-- Table Rows -->
+          <div class="divide-y divide-divider text-[12.5px]">
+            
+            <!-- Row 1 -->
+            <div class="grid grid-cols-12 items-center py-2.5 px-1">
+              <div class="col-span-4 flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-md bg-[#E85D2F]/15 flex items-center justify-center text-coral shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </div>
+                <span class="font-medium text-obsidian truncate">Engagement Gala</span>
+              </div>
+              <span class="col-span-3 text-taupe truncate">Rohan Das</span>
+              <span class="col-span-3 text-taupe font-num">10 Dec · 6:00 PM</span>
+              <div class="col-span-2 flex justify-end">
+                <span class="bg-mintBg text-mintText font-medium text-[11px] px-2.5 py-0.5 rounded-full inline-block">
+                  Completed
+                </span>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="grid grid-cols-12 items-center py-2.5 px-1">
+              <div class="col-span-4 flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-md bg-[#E8B759]/20 flex items-center justify-center text-[#B07E17] shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </div>
+                <span class="font-medium text-obsidian truncate">Haldi &amp; Mehendi</span>
+              </div>
+              <span class="col-span-3 text-taupe truncate">Priya Verma</span>
+              <span class="col-span-3 text-taupe font-num">14 Dec · 11:00 AM</span>
+              <div class="col-span-2 flex justify-end">
+                <span class="bg-amberBg text-amberText font-medium text-[11px] px-2.5 py-0.5 rounded-full inline-block">
+                  Upcoming
+                </span>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="grid grid-cols-12 items-center py-2.5 px-1">
+              <div class="col-span-4 flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-md bg-[#B88CE2]/20 flex items-center justify-center text-[#7E42B8] shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </div>
+                <span class="font-medium text-obsidian truncate">Sangeet Night</span>
+              </div>
+              <span class="col-span-3 text-taupe truncate">Priya Verma</span>
+              <span class="col-span-3 text-taupe font-num">14 Dec · 7:30 PM</span>
+              <div class="col-span-2 flex justify-end">
+                <span class="bg-amberBg text-amberText font-medium text-[11px] px-2.5 py-0.5 rounded-full inline-block">
+                  Upcoming
+                </span>
+              </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="grid grid-cols-12 items-center py-2.5 px-1">
+              <div class="col-span-4 flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-md bg-coral/20 flex items-center justify-center text-coral shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <span class="font-medium text-obsidian truncate">Wedding Ceremony</span>
+              </div>
+              <span class="col-span-3 text-taupe truncate">Vikram Nair</span>
+              <span class="col-span-3 text-taupe font-num">15 Dec · 9:00 AM</span>
+              <div class="col-span-2 flex justify-end">
+                <span class="bg-amberBg text-amberText font-medium text-[11px] px-2.5 py-0.5 rounded-full inline-block">
+                  Upcoming
+                </span>
+              </div>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="grid grid-cols-12 items-center py-2.5 px-1">
+              <div class="col-span-4 flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-md bg-roseBg flex items-center justify-center text-roseText shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                </div>
+                <span class="font-medium text-obsidian truncate">Cocktail Brunch</span>
+              </div>
+              <span class="col-span-3 text-neutral-400 italic truncate">Unassigned</span>
+              <span class="col-span-3 text-taupe font-num">16 Dec · 12:00 PM</span>
+              <div class="col-span-2 flex justify-end">
+                <span class="bg-roseBg text-roseText font-medium text-[11px] px-2.5 py-0.5 rounded-full inline-block">
+                  Canceled
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Card: Budget Utilization Gauge (col-span-4) -->
+      <div class="col-span-4 bg-ivory rounded-[20px] p-5 flex flex-col justify-between shadow-xs">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="font-jakarta font-bold text-[15px] text-obsidian tracking-tight">Budget Utilization</h3>
+          <button class="bg-white hover:bg-neutral-50 border border-neutral-200/60 rounded-full px-2.5 py-1 text-[11px] font-medium text-obsidian flex items-center gap-1 shadow-2xs">
+            <span>Ledger</span>
+            <span class="text-taupe">→</span>
+          </button>
+        </div>
+
+        <!-- Center Semi-Circular Segmented Arc Gauge -->
+        <div class="py-2 flex flex-col items-center justify-center">
+          <div class="relative w-[210px] h-[115px] flex items-end justify-center">
+            
+            <!-- SVG Radial Gauge with Ticks & Multi-color gradient stroke matching reference -->
+            <svg class="w-[210px] h-[115px] overflow-visible" viewBox="0 0 200 110">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1E7E45" />
+                  <stop offset="50%" stop-color="#E8B759" />
+                  <stop offset="80%" stop-color="#E85D2F" />
+                  <stop offset="100%" stop-color="#C93B3B" />
+                </linearGradient>
+              </defs>
+
+              <!-- Outer segmented tick ring -->
+              <path d="M 20 100 A 80 80 0 0 1 180 100" 
+                    fill="none" 
+                    stroke="#D6C9BD" 
+                    stroke-width="5" 
+                    stroke-dasharray="2 4" />
+
+              <!-- Main colored arc -->
+              <path d="M 30 100 A 70 70 0 0 1 170 100" 
+                    fill="none" 
+                    stroke="url(#gaugeGradient)" 
+                    stroke-width="7" 
+                    stroke-linecap="round" />
+
+              <!-- Indicator pin at 106% (far right edge) -->
+              <circle cx="168" cy="98" r="4.5" fill="#C93B3B" stroke="#ffffff" stroke-width="1.5" />
+            </svg>
+
+            <!-- Center Metric Readout -->
+            <div class="absolute bottom-1 flex flex-col items-center leading-none">
+              <span class="font-jakarta font-extrabold text-[28px] text-obsidian tracking-tight font-num">106%</span>
+              <span class="text-[11px] font-medium text-taupe uppercase tracking-wider mt-0.5">Committed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 3-Column Metrics -->
+        <div class="grid grid-cols-3 pt-3 border-t border-divider text-center font-num">
+          <div>
+            <span class="text-[10.5px] font-medium text-taupe block mb-0.5">Total Cost</span>
+            <span class="font-jakarta font-bold text-[14px] text-obsidian">₹26.5L</span>
+          </div>
+          <div class="border-x border-divider">
+            <span class="text-[10.5px] font-medium text-taupe block mb-0.5">Paid</span>
+            <span class="font-jakarta font-bold text-[14px] text-mintText">₹9.0L</span>
+          </div>
+          <div>
+            <span class="text-[10.5px] font-medium text-taupe block mb-0.5">Pending</span>
+            <span class="font-jakarta font-bold text-[14px] text-amberText">₹17.5L</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 6. ROW 3: TWO-COLUMN GRID (65% Left / 35% Right) -->
+    <section class="grid grid-cols-12 gap-4">
+      
+      <!-- Left Card: Upcoming Payments (col-span-8) -->
+      <div class="col-span-8 bg-ivory rounded-[20px] p-5 flex flex-col justify-between shadow-xs">
+        
+        <!-- Header & Underline Tabs -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-jakarta font-bold text-[15px] text-obsidian tracking-tight">Upcoming Payments</h3>
+          </div>
+
+          <!-- Clean underline tabs with tiny badges -->
+          <div class="flex items-center gap-6 border-b border-divider pb-2 mb-2 text-[12.5px]">
+            <button class="font-jakarta font-bold text-obsidian pb-1.5 border-b-2 border-coral flex items-center gap-1.5 leading-none">
+              <span>All</span>
+              <span class="bg-coral/15 text-coral text-[10px] font-bold px-1.5 py-0.5 rounded-full font-num">5</span>
+            </button>
+            <button class="font-medium text-taupe hover:text-obsidian pb-1.5 flex items-center gap-1.5 leading-none">
+              <span>Pending</span>
+              <span class="bg-neutral-200/70 text-taupe text-[10px] font-bold px-1.5 py-0.5 rounded-full font-num">4</span>
+            </button>
+            <button class="font-medium text-taupe hover:text-obsidian pb-1.5 flex items-center gap-1.5 leading-none">
+              <span>Paid</span>
+              <span class="bg-neutral-200/70 text-taupe text-[10px] font-bold px-1.5 py-0.5 rounded-full font-num">1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Clean Uncluttered Payment Rows -->
+        <div class="divide-y divide-divider text-[12.5px]">
+          
+          <!-- Payment Row 1 -->
+          <div class="flex items-center justify-between py-2 px-1">
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 rounded-full border border-neutral-300 flex items-center justify-center cursor-pointer hover:border-coral"></div>
+              <span class="font-medium text-obsidian">Royal Feast Caterers · Final</span>
+            </div>
+            <div class="flex items-center gap-6">
+              <span class="text-taupe text-[12px] font-num">10 Dec</span>
+              <span class="font-jakarta font-bold text-obsidian text-[13.5px] font-num w-20 text-right">₹5,00,000</span>
+              <span class="bg-amberBg text-amberText font-medium text-[11px] px-2.5 py-0.5 rounded-full w-16 text-center inline-block">
+                Pending
+              </span>
+            </div>
+          </div>
+
+          <!-- Payment Row 2 -->
+          <div class="flex items-center justify-between py-2 px-1">
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 rounded-full border border-neutral-300 flex items-center justify-center cursor-pointer hover:border-coral"></div>
+              <span class="font-medium text-obsidian">Suryaa Grand Lawns · Final</span>
+            </div>
+            <div class="flex items-center gap-6">
+              <span class="text-taupe text-[12px] font-num">11 Dec</span>
+              <span class="font-jakarta font-bold text-obsidian text-[13.5px] font-num w-20 text-right">₹4,50,000</span>
+              <span class="bg-amberBg text-amberText font-medium text-[11px] px-2.5 py-0.5 rounded-full w-16 text-center inline-block">
+                Pending
+              </span>
+            </div>
+          </div>
+
+          <!-- Payment Row 3 -->
+          <div class="flex items-center justify-between py-2 px-1">
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 rounded-full border border-neutral-300 flex items-center justify-center cursor-pointer hover:border-coral"></div>
+              <span class="font-medium text-obsidian">Bloom &amp; Marigold · Advance</span>
+            </div>
+            <div class="flex items-center gap-6">
+              <span class="text-taupe text-[12px] font-num">12 Dec</span>
+              <span class="font-jakarta font-bold text-obsidian text-[13.5px] font-num w-20 text-right">₹2,50,000</span>
+              <span class="bg-amberBg text-amberText font-medium text-[11px] px-2.5 py-0.5 rounded-full w-16 text-center inline-block">
+                Pending
+              </span>
+            </div>
+          </div>
+
+          <!-- Payment Row 4 -->
+          <div class="flex items-center justify-between py-2 px-1">
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 rounded-full border border-neutral-300 flex items-center justify-center cursor-pointer hover:border-coral"></div>
+              <span class="font-medium text-obsidian">LensCraft Studio · Final</span>
+            </div>
+            <div class="flex items-center gap-6">
+              <span class="text-taupe text-[12px] font-num">13 Dec</span>
+              <span class="font-jakarta font-bold text-obsidian text-[13.5px] font-num w-20 text-right">₹2,00,000</span>
+              <span class="bg-amberBg text-amberText font-medium text-[11px] px-2.5 py-0.5 rounded-full w-16 text-center inline-block">
+                Pending
+              </span>
+            </div>
+          </div>
+
+          <!-- Payment Row 5 -->
+          <div class="flex items-center justify-between py-2 px-1">
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 rounded-full bg-emerald-600 flex items-center justify-center text-white cursor-pointer">
+                <svg class="w-2.5 h-2.5 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="font-medium text-neutral-500 line-through">Royal Feast Caterers · Advance</span>
+            </div>
+            <div class="flex items-center gap-6">
+              <span class="text-taupe text-[12px] font-num">25 Nov</span>
+              <span class="font-jakarta font-bold text-obsidian text-[13.5px] font-num w-20 text-right">₹3,00,000</span>
+              <span class="bg-mintBg text-mintText font-medium text-[11px] px-2.5 py-0.5 rounded-full w-16 text-center inline-block">
+                Paid
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Right Card: Spend by Category Stacked-Circle Chart (col-span-4) -->
+      <div class="col-span-4 bg-ivory rounded-[20px] p-5 flex flex-col justify-between shadow-xs">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-jakarta font-bold text-[15px] text-obsidian tracking-tight">Spend by Category</h3>
+          <span class="bg-white/80 border border-neutral-200/60 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-taupe">
+            5 Categories
+          </span>
+        </div>
+
+        <!-- Stacked-Circle Column Chart matching the reference image's visual motif -->
+        <div class="flex items-end justify-between px-3 pt-4 pb-2">
+          
+          <!-- 1. Venue (6 outlined + 1 solid coral) -->
+          <div class="flex flex-col items-center gap-1.5">
+            <div class="flex flex-col-reverse items-center gap-1.5">
+              <!-- Outline circles -->
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <!-- Top Solid Coral Circle with Label -->
+              <div class="w-5 h-5 rounded-full bg-coral text-white text-[9.5px] font-bold flex items-center justify-center shadow-xs font-num">
+                9L
+              </div>
+            </div>
+            <span class="text-[11px] font-medium text-taupe mt-1.5">Venue</span>
+          </div>
+
+          <!-- 2. Catering (5 outlined + 1 solid obsidian) -->
+          <div class="flex flex-col items-center gap-1.5">
+            <div class="flex flex-col-reverse items-center gap-1.5">
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <!-- Top Solid Obsidian Circle -->
+              <div class="w-5 h-5 rounded-full bg-obsidian text-white text-[9.5px] font-bold flex items-center justify-center shadow-xs font-num">
+                8L
+              </div>
+            </div>
+            <span class="text-[11px] font-medium text-taupe mt-1.5">Catering</span>
+          </div>
+
+          <!-- 3. Decor (3 outlined + 1 solid obsidian) -->
+          <div class="flex flex-col items-center gap-1.5">
+            <div class="flex flex-col-reverse items-center gap-1.5">
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <!-- Top Solid Obsidian Circle -->
+              <div class="w-5 h-5 rounded-full bg-obsidian text-white text-[9.5px] font-bold flex items-center justify-center shadow-xs font-num">
+                4.5
+              </div>
+            </div>
+            <span class="text-[11px] font-medium text-taupe mt-1.5">Decor</span>
+          </div>
+
+          <!-- 4. Photo (3 outlined + 1 solid obsidian) -->
+          <div class="flex flex-col items-center gap-1.5">
+            <div class="flex flex-col-reverse items-center gap-1.5">
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <!-- Top Solid Obsidian Circle -->
+              <div class="w-5 h-5 rounded-full bg-obsidian text-white text-[9.5px] font-bold flex items-center justify-center shadow-xs font-num">
+                3.5
+              </div>
+            </div>
+            <span class="text-[11px] font-medium text-taupe mt-1.5">Photo</span>
+          </div>
+
+          <!-- 5. Makeup (1 outlined + 1 solid obsidian) -->
+          <div class="flex flex-col items-center gap-1.5">
+            <div class="flex flex-col-reverse items-center gap-1.5">
+              <div class="w-5 h-5 rounded-full border border-neutral-400/80 bg-white/40"></div>
+              <!-- Top Solid Obsidian Circle -->
+              <div class="w-5 h-5 rounded-full bg-obsidian text-white text-[9.5px] font-bold flex items-center justify-center shadow-xs font-num">
+                1.5
+              </div>
+            </div>
+            <span class="text-[11px] font-medium text-taupe mt-1.5">Makeup</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
