@@ -4,11 +4,11 @@ import { useRef, useState, type ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { ApiError } from '../../api/request'
 import { VivahOSLogo } from '../../components/common/VivahOSLogo'
+import { formatBudgetInput } from '../../utils/weddingFields'
 import type { SessionState } from '../auth/sessionSlice'
 import { createWeddingWorkspace } from './onboardingApi'
 import { hostSides, hostingSideLabels, type OnboardingRequest } from './onboardingContract'
 import {
-  formatBudgetInput,
   onboardingFormField,
   onboardingFormSchema,
   type OnboardingFormValues,

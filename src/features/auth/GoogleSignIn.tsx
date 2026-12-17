@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 type Props = {
   clientId: string
   showOneTap: boolean
+  allowButtonAutoSelect?: boolean
   onCredential: (idToken: string) => void
 }
 
@@ -37,7 +38,7 @@ declare global {
   }
 }
 
-export function GoogleSignIn({ clientId, showOneTap, onCredential }: Props) {
+export function GoogleSignIn({ clientId, showOneTap, allowButtonAutoSelect = true, onCredential }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLDivElement>(null)
   const credentialHandler = useRef(onCredential)
@@ -68,13 +69,13 @@ export function GoogleSignIn({ clientId, showOneTap, onCredential }: Props) {
       client_id: clientId,
       auto_select: false,
       use_fedcm_for_button: true,
-      button_auto_select: true,
+      button_auto_select: allowButtonAutoSelect,
       callback: ({ credential }) => {
         if (credential) credentialHandler.current(credential)
         else setCredentialError(true)
       },
     })
-  }, [clientId, state])
+  }, [allowButtonAutoSelect, clientId, state])
 
   useEffect(() => {
     const element = button.current

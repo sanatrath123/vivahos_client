@@ -4,6 +4,7 @@ import type { RootState } from '../../store/store'
 import { ApiError } from '../../api/request'
 import { getSession, logout, signInWithGoogle } from './authApi'
 import { sessionChanged } from './sessionSlice'
+import type { AuthUser } from './authContract'
 
 const expiredMessage = 'Your session ended. Sign in again to continue.'
 const rateLimitMessage = 'Too many requests. Wait a few minutes and try again.'
@@ -111,16 +112,13 @@ export function useSession() {
     }
   }
 
-  async function refreshAfterOnboarding(createWorkspace?: () => Promise<void>) {
+  async function refreshWorkspaceSession(isReady: (user: AuthUser) => boolean, operation?: () => Promise<void>) {
     if (activeRequest.current || session.status !== 'authenticated') return false
     activeRequest.current = true
     try {
-      await createWorkspace?.()
+      await operation?.()
       const { data: { user } } = await getSession()
-      const hasAdminMembership = user.memberships.some(({ weddingId, role }) => (
-        weddingId === user.ownedWeddingId && role === 'ADMIN'
-      ))
-      if (!user.isAdminOnboarded || !hasAdminMembership) return false
+      if (!isReady(user)) return false
       dispatch(sessionChanged({ status: 'authenticated', user, pendingLogout: false }))
       return true
     } catch (error) {
@@ -133,5 +131,17 @@ export function useSession() {
     }
   }
 
-  return { session, revalidating, hydrate, signIn, signOut, refreshAfterOnboarding }
+  function refreshAfterOnboarding(createWorkspace?: () => Promise<void>) {
+    return refreshWorkspaceSession((user) => user.isAdminOnboarded && user.memberships.some(({ weddingId, role }) => (
+      weddingId === user.ownedWeddingId && role === 'ADMIN'
+    )), createWorkspace)
+  }
+
+  function refreshAfterManagerClaim(id: string, claim?: () => Promise<void>) {
+    return refreshWorkspaceSession((user) => user.memberships.some(({ weddingId, role }) => (
+      weddingId === id && role === 'MANAGER'
+    )), claim)
+  }
+
+  return { session, revalidating, hydrate, signIn, signOut, refreshAfterOnboarding, refreshAfterManagerClaim }
 }
