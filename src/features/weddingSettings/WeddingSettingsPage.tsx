@@ -1,10 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { LayoutDashboard, LockKeyhole, Settings } from 'lucide-react'
+import { LockKeyhole } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link } from 'react-router'
 import { ApiError } from '../../api/request'
-import { VivahOSLogo } from '../../components/common/VivahOSLogo'
+import { WeddingWorkspaceSidebar, weddingWorkspaceLayout } from '../../components/common/WeddingWorkspaceSidebar'
 import { displayBudget, formatBudgetInput, weddingDateInput, weddingDatePickerValue } from '../../utils/weddingFields'
 import type { SessionState } from '../auth/sessionSlice'
 import { useWedding } from './useWedding'
@@ -178,18 +177,8 @@ export default function WeddingSettingsPage({ weddingId, session, revalidating, 
   const [accessLost, setAccessLost] = useState(false)
   const workspace = `/workspace/${encodeURIComponent(weddingId)}`
   return (
-    <div className="flex min-h-dvh flex-col md:grid md:grid-cols-[64px_minmax(0,1fr)] xl:grid-cols-[236px_minmax(0,1fr)]">
-      <aside className="bg-sidebar-black p-3 text-white xl:p-4">
-        <div className="hidden xl:block"><VivahOSLogo /></div>
-        <nav aria-label="Workspace navigation" className="flex gap-2 md:flex-col xl:mt-8">
-          <Link to={workspace} aria-label="Overview" title="Overview" className="flex min-h-10 items-center gap-3 rounded-full px-3 text-sm text-neutral-200 hover:bg-white/10 focus-visible:outline-2">
-            <LayoutDashboard aria-hidden="true" className="size-4 shrink-0" /><span className="md:hidden xl:inline">Overview</span>
-          </Link>
-          <Link to={`${workspace}/settings`} aria-label="Settings" title="Settings" aria-current="page" className="flex min-h-10 items-center gap-3 rounded-full bg-white/15 px-3 text-sm font-semibold focus-visible:outline-2">
-            <Settings aria-hidden="true" className="size-4 shrink-0 text-brand-coral" /><span className="md:hidden xl:inline">Settings</span>
-          </Link>
-        </nav>
-      </aside>
+    <div className={weddingWorkspaceLayout}>
+      <WeddingWorkspaceSidebar workspace={workspace} admin />
       <div className="min-w-0">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-surface-ivory px-4 py-4 sm:px-7">
           <div className="flex flex-wrap items-center gap-3">

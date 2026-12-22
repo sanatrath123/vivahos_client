@@ -1,8 +1,7 @@
-import { Copy, LayoutDashboard, Link as LinkIcon, RotateCcw, Settings, ShieldCheck, UserRoundMinus, UsersRound } from 'lucide-react'
+import { Copy, Link as LinkIcon, RotateCcw, ShieldCheck, UserRoundMinus, UsersRound } from 'lucide-react'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { Link } from 'react-router'
 import { ApiError } from '../../api/request'
-import { VivahOSLogo } from '../../components/common/VivahOSLogo'
+import { WeddingWorkspaceSidebar, weddingWorkspaceLayout } from '../../components/common/WeddingWorkspaceSidebar'
 import type { SessionState } from '../auth/sessionSlice'
 import { ManagerConfirmation, type Confirmation } from './ManagerConfirmation'
 import { getManagers, removeManager, resetManagerInvite, type Manager, type ManagerTeam } from './managerTeamApi'
@@ -162,23 +161,8 @@ export default function ManagerTeamPage({ weddingId, session, revalidating, onSi
 
   return (
     <>
-      <div inert={Boolean(confirmation)} className="flex min-h-dvh flex-col md:grid md:grid-cols-[64px_minmax(0,1fr)] xl:grid-cols-[236px_minmax(0,1fr)]">
-        <aside className="bg-sidebar-black p-3 text-white xl:p-4">
-          <div className="hidden xl:block"><VivahOSLogo /></div>
-          <nav aria-label="Workspace navigation" className="flex flex-wrap gap-2 md:flex-col xl:mt-8">
-            {[
-              { to: workspace, name: 'Overview', icon: LayoutDashboard },
-              { to: `${workspace}/managers`, name: 'Managers', icon: UsersRound },
-              { to: `${workspace}/settings`, name: 'Settings', icon: Settings },
-            ].map(({ to, name, icon: Icon }) => (
-              <Link key={name} to={to} aria-label={name} title={name} aria-current={name === 'Managers' ? 'page' : undefined}
-                className={`flex min-h-10 items-center gap-3 rounded-full px-3 text-sm text-white hover:bg-white/10 focus-visible:outline-2 ${name === 'Managers' ? 'bg-white/15 font-semibold' : ''}`}>
-                <Icon aria-hidden="true" className={`size-4 shrink-0 ${name === 'Managers' ? 'text-brand-coral' : ''}`} />
-                <span className="md:hidden xl:inline">{name}</span>
-              </Link>
-            ))}
-          </nav>
-        </aside>
+      <div inert={Boolean(confirmation)} className={weddingWorkspaceLayout}>
+        <WeddingWorkspaceSidebar workspace={workspace} admin />
         <div className="min-w-0">
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-surface-ivory px-4 py-4 sm:px-7">
             <div className="flex flex-wrap items-center gap-3">
