@@ -44,6 +44,11 @@ export const weddingDetailsResponse = z.object({
   ...success,
   data: z.discriminatedUnion('myRole', [adminWedding, memberWedding]),
 })
+export const guestInvitationResponse = z.object({
+  ...success,
+  data: adminWedding.pick({ _id: true, myRole: true, title: true, universalInviteUrl: true })
+    .extend({ universalInviteUrl: httpUrl.nullish().catch(undefined) }),
+})
 export const patchWeddingResponse = z.object({ ...success, data: adminWedding })
 export type WeddingDetails = z.output<typeof weddingDetailsResponse>['data']
 export type AdminWedding = z.output<typeof adminWedding>

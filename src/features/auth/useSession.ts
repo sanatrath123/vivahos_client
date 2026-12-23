@@ -143,5 +143,11 @@ export function useSession() {
     )), claim)
   }
 
-  return { session, revalidating, hydrate, signIn, signOut, refreshAfterOnboarding, refreshAfterManagerClaim }
+  function refreshAfterGuestClaim(id: string, claim?: () => Promise<void>) {
+    return refreshWorkspaceSession((user) => user.memberships.some(({ weddingId, role, isPhoneVerified }) => (
+      weddingId === id && role === 'GUEST' && isPhoneVerified
+    )), claim)
+  }
+
+  return { session, revalidating, hydrate, signIn, signOut, refreshAfterOnboarding, refreshAfterManagerClaim, refreshAfterGuestClaim }
 }

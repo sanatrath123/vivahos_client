@@ -1,4 +1,4 @@
-import { CalendarDays, LayoutDashboard, Menu, Settings, UsersRound, X } from 'lucide-react'
+import { CalendarDays, LayoutDashboard, Menu, Settings, UsersRound, Wallet, X } from 'lucide-react'
 import { useId } from 'react'
 import { NavLink } from 'react-router'
 import { VivahOSLogo } from './VivahOSLogo'
@@ -10,7 +10,9 @@ export function WeddingWorkspaceSidebar({ workspace, admin }: { workspace: strin
   const links = [
     { path: workspace, label: 'Overview', icon: LayoutDashboard, end: true },
     { path: `${workspace}/ceremonies`, label: 'Ceremonies', icon: CalendarDays, end: false },
+    { path: `${workspace}/guests`, label: 'Guest List', icon: UsersRound, end: true },
     ...(admin ? [
+      { path: `${workspace}/budget`, label: 'Budget & Vendors', icon: Wallet, end: true },
       { path: `${workspace}/managers`, label: 'Managers', icon: UsersRound, end: true },
       { path: `${workspace}/settings`, label: 'Settings', icon: Settings, end: true },
     ] : []),
